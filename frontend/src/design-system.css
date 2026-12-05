@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light;
+
+  --stone-0: #fbf9f5;
+  --stone-0-rgb: 251, 249, 245;
+  --stone-50: #f3efe8;
+  --stone-50-rgb: 243, 239, 232;
+  --stone-100: #e5ded1;
+  --stone-100-rgb: 229, 222, 209;
+  --stone-200: #d4cabb;
+  --stone-200-rgb: 212, 202, 187;
+  --stone-300: #c1b39f;
+  --stone-300-rgb: 193, 179, 159;
+
+  --walnut-50: #e7ddd3;
+  --walnut-50-rgb: 231, 221, 211;
+  --walnut-100: #c7b39a;
+  --walnut-100-rgb: 199, 179, 154;
+  --walnut-200: #a68a6d;
+  --walnut-200-rgb: 166, 138, 109;
+  --walnut-300: #80634b;
+  --walnut-300-rgb: 128, 99, 75;
+  --walnut-400: #594432;
+  --walnut-400-rgb: 89, 68, 50;
+  --walnut-500: #443426;
+  --walnut-500-rgb: 68, 52, 38;
+
+  --graphite-0: #62686f;
+  --graphite-0-rgb: 98, 104, 111;
+  --graphite-50: #555b62;
+  --graphite-50-rgb: 85, 91, 98;
+  --graphite-100: #3d4249;
+  --graphite-100-rgb: 61, 66, 73;
+  --graphite-200: #292d32;
+  --graphite-200-rgb: 41, 45, 50;
+  --graphite-300: #1d2126;
+  --graphite-300-rgb: 29, 33, 38;
+
+  --cobalt-50: #e7edfa;
+  --cobalt-50-rgb: 231, 237, 250;
+  --cobalt-100: #b6c8ef;
+  --cobalt-100-rgb: 182, 200, 239;
+  --cobalt-200: #7696dc;
+  --cobalt-200-rgb: 118, 150, 220;
+  --cobalt-300: #315fc4;
+  --cobalt-300-rgb: 49, 95, 196;
+  --cobalt-400: #234995;
+  --cobalt-400-rgb: 35, 73, 149;
+
+  --aqua-50: #e0f1ef;
+  --aqua-50-rgb: 224, 241, 239;
+  --aqua-100: #afdad5;
+  --aqua-100-rgb: 175, 218, 213;
+  --aqua-200: #7acbc8;
+  --aqua-200-rgb: 122, 203, 200;
+  --aqua-300: #55bfc0;
+  --aqua-300-rgb: 85, 191, 192;
+  --aqua-400: #347f83;
+  --aqua-400-rgb: 52, 127, 131;
+  --aqua-500: #225e61;
+  --aqua-500-rgb: 34, 94, 97;
+
+  --surface-canvas: var(--stone-50);
+  --surface-raised: var(--stone-0);
+  --surface-muted: var(--stone-100);
+  --surface-contrast: var(--graphite-300);
+  --text-primary: var(--graphite-200);
+  --text-secondary: var(--graphite-50);
+  --text-subtle: var(--graphite-0);
+  --text-on-dark: var(--stone-0);
+  --border-default: var(--stone-200);
+  --border-strong: var(--stone-300);
+  --action-primary: var(--cobalt-300);
+  --action-primary-hover: var(--cobalt-400);
+  --action-secondary: var(--aqua-300);
+  --action-secondary-hover: var(--aqua-400);
+  --focus-ring: var(--cobalt-300);
+  --status-success: var(--aqua-500);
+  --status-warning: var(--walnut-300);
+  --status-danger: var(--walnut-500);
+  --status-info: var(--cobalt-300);
+  --shadow-color: rgba(var(--graphite-300-rgb), .12);
+
+  font-family: "DM Sans", Arial, sans-serif;
+  color: var(--text-primary);
+  background: var(--surface-canvas);
+}
+
+body { color: var(--text-primary); background: var(--surface-canvas); }
+button, input, select, textarea { accent-color: var(--action-primary); }
+::selection { color: var(--graphite-300); background: var(--aqua-200); }
+
+/* Shared accessibility baseline for focus and browser controls. */
+:focus-visible { outline-color: var(--focus-ring); }

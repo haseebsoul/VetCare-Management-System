@@ -1,0 +1,10 @@
+.app-stat-card { position: relative; display: flex; min-width: 0; min-height: 148px; flex-direction: column; align-items: flex-start; padding: 18px; }
+.app-stat-icon { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; margin: 0 0 14px; font-size: 15px; }
+.app-stat-card .stat-label { margin-bottom: 2px; }
+.app-stat-card .stat-value { max-width: 100%; overflow-wrap: anywhere; }
+.app-stat-card .stat-helper { margin-top: 4px; }
+.app-stat-green { border-top: 2px solid var(--aqua-200) !important; }
+.app-stat-blue { border-top: 2px solid var(--stone-300) !important; }
+.app-stat-orange { border-top: 2px solid var(--walnut-200) !important; }
+.app-stat-purple { border-top: 2px solid var(--stone-300) !important; }
+@media (max-width: 680px) { .app-stat-card { min-height: 132px; padding: 14px; } .app-stat-icon { margin-bottom: 10px; } }

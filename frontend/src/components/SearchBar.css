@@ -1,0 +1,6 @@
+.app-shell .search-box.app-search-box { display: flex; min-width: min(100%, 280px); max-width: 390px; min-height: 42px; align-items: center; gap: 10px; padding: 0 12px; color: var(--graphite-0); }
+.app-search-box > svg { width: 17px; height: 17px; flex: 0 0 17px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.7; }
+.app-shell .app-search-box input { min-width: 0; min-height: 38px; border: 0; outline: 0; box-shadow: none; background: transparent; font-size: 11px; }
+.app-shell .app-search-box input:focus-visible { outline: 0; }
+.app-shell .app-search-box input::-webkit-search-cancel-button { cursor: pointer; }
+@media (max-width: 680px) { .app-shell .search-box.app-search-box { width: 100%; max-width: none; } }

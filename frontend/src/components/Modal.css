@@ -1,0 +1,8 @@
+.app-modal-backdrop { z-index: 60; background: rgba(var(--graphite-300-rgb), 0.6); backdrop-filter: blur(5px); }
+.app-modal { width: min(560px, 100%); border: 1px solid rgba(var(--stone-0-rgb), 0.69); border-radius: 16px; padding: 24px; background: var(--surface-raised); box-shadow: 0 30px 90px rgba(var(--graphite-300-rgb), 0.271); color: var(--text-primary); }
+.app-modal-heading { gap: 16px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid var(--stone-100); }
+.app-modal-heading h2 { margin: 0; color: var(--graphite-300); font-size: 18px; font-weight: 600; letter-spacing: -.035em; }
+.app-modal-close { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border: 1px solid var(--stone-100); border-radius: 8px; background: var(--walnut-50); color: var(--graphite-50); font-size: 20px; transition: background-color .16s ease, color .16s ease; }
+.app-modal-close:hover { background: var(--aqua-50); color: var(--text-primary); }
+.app-modal .dialog-message { color: var(--graphite-50); font-size: 12px; line-height: 1.7; }
+@media (max-width: 560px) { .app-modal { padding: 18px; border-radius: 13px; } }

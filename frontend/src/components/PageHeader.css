@@ -1,0 +1,16 @@
+.app-page-header { display: flex; min-width: 0; align-items: flex-end; justify-content: space-between; gap: 22px; margin: 0 0 25px; }
+.app-page-heading-copy { min-width: 0; }
+.app-page-header h1 { margin: 0; color: var(--graphite-300); font-size: clamp(27px, 3vw, 38px); font-weight: 600; letter-spacing: -.065em; line-height: 1.05; }
+.app-page-header p { max-width: 690px; margin: 9px 0 0; color: var(--graphite-50); font-size: 12px; line-height: 1.65; }
+.app-page-heading-action { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; }
+.app-breadcrumbs { margin: 0 0 11px; }
+.app-breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; color: var(--graphite-0); font-size: 9px; list-style: none; }
+.app-breadcrumbs li { display: inline-flex; align-items: center; gap: 8px; }
+.app-breadcrumbs li + li::before { color: var(--graphite-0); content: "/"; }
+.app-breadcrumbs a { color: var(--graphite-0); transition: color .16s ease; }
+.app-breadcrumbs a:hover { color: var(--aqua-400); }
+.app-breadcrumbs [aria-current="page"] { color: var(--graphite-50); font-weight: 600; }
+@media (max-width: 680px) {
+  .app-page-header { align-items: flex-start; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+  .app-page-heading-action { width: 100%; flex-wrap: wrap; }
+}

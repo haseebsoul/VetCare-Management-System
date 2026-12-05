@@ -20,3 +20,12 @@ yarn-debug.log*
 # System files
 .DS_Store
 Thumbs.db
+
+# Browser automation profiles and temporary review files
+frontend/visual-review/
+frontend/capture_*.cjs
+frontend/inspect_*.cjs
+frontend/fix_*.cjs
+frontend/verify_*.cjs
+frontend/tokenize_css.py
+frontend/rename_theme_vars.js

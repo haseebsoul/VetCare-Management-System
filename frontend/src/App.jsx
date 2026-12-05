@@ -16,11 +16,13 @@ import Suppliers from "./pages/Suppliers";
 import Sales from "./pages/Sales";
 import Reports from "./pages/Reports";
 import NotFound from "./pages/NotFound";
+import Welcome from "./pages/Welcome/Welcome";
 
 export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/welcome" element={<Welcome />} />
 
       <Route
         element={

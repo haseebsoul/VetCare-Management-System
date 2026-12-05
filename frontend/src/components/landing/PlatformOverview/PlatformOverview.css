@@ -1,0 +1,36 @@
+.platform-overview {
+  padding: 104px var(--gutter) 88px;
+  background: var(--surface-canvas);
+}
+.platform-topline, .platform-heading, .platform-capabilities, .platform-signature { width: min(100%, 1260px); margin-right: auto; margin-left: auto; }
+.platform-topline { display: flex; align-items: center; justify-content: space-between; padding-bottom: 34px; border-bottom: 1px solid var(--border-default); }
+.platform-side-note { margin: 0; color: var(--text-secondary); font-size: 11px; line-height: 1.65; text-align: right; }
+.platform-heading { display: grid; grid-template-columns: 1.25fr .75fr; align-items: end; gap: 8vw; padding: 48px 0 66px; }
+.platform-heading h2 { font-size: clamp(48px, 6.2vw, 86px); }
+.platform-heading > p { max-width: 365px; margin: 0 0 8px; color: var(--text-secondary); font-size: 14px; line-height: 1.8; }
+.platform-capabilities { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--stone-200); }
+.platform-capability { position: relative; min-height: 210px; padding: 24px 28px 24px 0; }
+.platform-capability + .platform-capability { padding-left: 28px; border-left: 1px solid var(--stone-200); }
+.platform-capability-number { display: block; margin-bottom: 42px; color: var(--graphite-0); font-size: 9px; letter-spacing: .08em; }
+.platform-capability h3 { margin: 0 0 8px; font-size: 19px; font-weight: 600; letter-spacing: -.04em; }
+.platform-capability p { max-width: 270px; margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.7; }
+.platform-capability-rule { position: absolute; right: 28px; bottom: 24px; left: 0; height: 1px; background: var(--stone-200); }
+.platform-capability + .platform-capability .platform-capability-rule { left: 28px; }
+.platform-signature { display: flex; align-items: center; gap: 11px; padding-top: 24px; color: var(--graphite-50); font-size: 11px; }
+@media (max-width: 960px) {
+  .platform-heading { grid-template-columns: 1fr .7fr; gap: 36px; }
+  .platform-capability { min-height: 205px; }
+}
+@media (max-width: 680px) {
+  .platform-overview { padding: 74px 22px 64px; }
+  .platform-topline { align-items: flex-start; gap: 14px; }
+  .platform-side-note { max-width: 145px; font-size: 9px; }
+  .platform-heading { grid-template-columns: 1fr; gap: 18px; padding: 36px 0 38px; }
+  .platform-heading h2 { font-size: clamp(45px, 12vw, 66px); }
+  .platform-heading > p { max-width: 470px; font-size: 13px; }
+  .platform-capabilities { grid-template-columns: 1fr; }
+  .platform-capability, .platform-capability + .platform-capability { min-height: auto; padding: 19px 0 23px; border-left: 0; }
+  .platform-capability-number { margin-bottom: 17px; }
+  .platform-capability-rule, .platform-capability + .platform-capability .platform-capability-rule { right: 0; bottom: 0; left: 0; }
+  .platform-signature { align-items: flex-start; font-size: 10px; line-height: 1.5; }
+}

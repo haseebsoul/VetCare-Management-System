@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+.welcome-page {
+  --gutter: clamp(24px, 6.25vw, 92px);
+  position: relative;
+  min-height: 100vh;
+  overflow: clip;
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+.welcome-page *, .welcome-page *::before, .welcome-page *::after { box-sizing: border-box; }
+.welcome-page [id] { scroll-margin-top: 96px; }
+.welcome-page a { color: inherit; text-decoration: none; }
+.welcome-page img { display: block; max-width: 100%; }
+.welcome-page button { font: inherit; }
+.welcome-page a:focus-visible, .welcome-page button:focus-visible, .welcome-page summary:focus-visible {
+  outline: 3px solid var(--aqua-400);
+  outline-offset: 4px;
+}
+.welcome-page h1, .welcome-page h2, .welcome-page h3, .welcome-page p { margin-top: 0; }
+.welcome-page h2 {
+  margin-bottom: 0;
+  font-size: clamp(42px, 5.8vw, 78px);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: .99;
+}
+.welcome-page h2 em {
+  color: var(--graphite-0);
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+.landing-section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--graphite-0);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.4;
+}
+.landing-section-kicker span {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 9px;
+  letter-spacing: 0;
+}
+.care-path-dot { display: inline-block; width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--aqua-400); }
+@media (prefers-reduced-motion: reduce) {
+  .welcome-page *, .welcome-page *::before, .welcome-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media (max-width: 720px) { .welcome-page { --gutter: 20px; width: 100%; } .welcome-page [id] { scroll-margin-top: 80px; } }
