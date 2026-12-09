@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap');
 
 .auth-login-page {
   --auth-ink: var(--graphite-300);
@@ -12,7 +12,7 @@
   grid-template-columns: minmax(0, 1.04fr) minmax(480px, .96fr);
   background: var(--auth-paper);
   color: var(--auth-ink);
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Parkinsans", Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
