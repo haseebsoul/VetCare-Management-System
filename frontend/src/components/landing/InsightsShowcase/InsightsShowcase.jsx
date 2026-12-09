@@ -1,7 +1,6 @@
 import "./InsightsShowcase.css";
 
 const reportSections = ["Products", "Inventory", "Low stock", "Sales view"];
-const bars = [38, 58, 46, 74, 55, 88, 66, 94, 61, 79, 52, 70];
 
 export default function InsightsShowcase() {
   return (
@@ -9,24 +8,48 @@ export default function InsightsShowcase() {
       <div className="insights-copy">
         <p className="landing-section-kicker" id="insights-label"><span>06</span> DASHBOARD &amp; REPORTS</p>
         <h2 id="insights-title">See the shape<br />of your <em>shop.</em></h2>
-        <p>Bring the catalogue, inventory, low-stock checks, and available report views into one place you can scan at a glance.</p>
+        <p>The workspace brings the same catalogue, stock checks, supplier records, and sales history shown throughout VetCare into one practical overview.</p>
         <div className="insights-index">
           {reportSections.map((item, index) => <span key={item}><b>{String(index + 1).padStart(2, "0")}</b>{item}</span>)}
         </div>
       </div>
-      <div className="insights-dashboard" aria-label="Illustrative dashboard and reports preview">
-        <div className="insights-dashboard-head"><div><span>VETCARE / OVERVIEW</span><b>Shop overview</b></div><span className="insights-dashboard-avatar">A</span></div>
-        <div className="insights-dashboard-stats">
-          <div><span>PRODUCT CATALOGUE</span><b>Products</b><small>Organized for quick reference</small></div>
-          <div><span>INVENTORY</span><b>Stock levels</b><small>Available and minimum</small></div>
-          <div className="insights-attention"><span>ATTENTION</span><b>Low stock</b><small>Review items below minimum</small></div>
+
+      <div className="insights-preview-wrap">
+        <div className="insights-dashboard" aria-label="Preview of the actual VetCare dashboard layout">
+          <div className="insights-dashboard-head">
+            <div><span>SHOP WORKSPACE</span><b>Dashboard</b></div>
+            <span className="insights-dashboard-avatar" aria-hidden="true">VC</span>
+          </div>
+          <div className="insights-dashboard-stats">
+            <div><span>TOTAL PRODUCTS</span><b>Catalogue</b><small>Live shop data after sign-in</small></div>
+            <div><span>TOTAL STOCK UNITS</span><b>Inventory</b><small>Quantities across batches</small></div>
+            <div><span>LOW STOCK ITEMS</span><b>Stock alerts</b><small>Based on your minimum levels</small></div>
+            <div><span>TODAY'S SALES</span><b>Sales summary</b><small>Recorded transactions</small></div>
+          </div>
+          <div className="insights-dashboard-panels">
+            <section className="insights-preview-panel">
+              <div className="insights-preview-panel-heading"><span><b>Low stock alerts</b><small>Products that need attention</small></span><i>INVENTORY</i></div>
+              <div className="insights-preview-empty"><span className="insights-preview-dot" /><span>Your stock alerts appear here after sign-in.</span></div>
+              <div className="insights-preview-empty"><span className="insights-preview-dot muted-dot" /><span>Product quantities stay connected to batches.</span></div>
+            </section>
+            <section className="insights-preview-panel insights-preview-snapshot">
+              <div className="insights-preview-panel-heading"><span><b>Shop snapshot</b><small>Workspace records</small></span></div>
+              {["Medicines", "Animal feed", "Suppliers", "Sales records"].map(item => <div className="insights-snapshot-line" key={item}><span>{item}</span><b>—</b></div>)}
+            </section>
+          </div>
+          <section className="insights-preview-sales">
+            <div className="insights-preview-panel-heading"><span><b>Recent sales</b><small>Latest recorded transactions</small></span><i>SALES</i></div>
+            <div className="insights-sales-columns"><span>SALE ID</span><span>DATE</span><span>ITEMS</span><span>TOTAL</span></div>
+            <p>Recent transactions from your connected shop appear here.</p>
+          </section>
+          <p className="insights-disclaimer">Interface layout follows the existing dashboard. Values are intentionally not fabricated.</p>
         </div>
-        <div className="insights-chart">
-          <div className="insights-chart-heading"><span><b>Report overview</b><small>Illustrative interface preview</small></span><i>REPORTS</i></div>
-          <div className="insights-chart-grid" aria-hidden="true">{bars.map((height, index) => <span className={index === 7 ? "is-highlight" : ""} key={index} style={{ height: height + "%" }} />)}</div>
-          <div className="insights-chart-labels"><span>PRODUCTS</span><span>INVENTORY</span><span>LOW STOCK</span><span>SALES VIEW</span></div>
-        </div>
-        <p className="insights-disclaimer">Illustrative sample interface. No live metrics or sales figures are shown.</p>
+      </div>
+
+      <div className="insights-dark-note">
+        <span className="insights-dark-mark" aria-hidden="true"><i /><i /><i /></span>
+        <div><span>THE WORK BEHIND THE WORK</span><b>Clear records support better care.</b></div>
+        <p>From receiving a batch to reviewing a sale, keep the details of the shop connected and easy to follow.</p>
       </div>
     </section>
   );
