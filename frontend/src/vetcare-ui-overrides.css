@@ -1,0 +1,185 @@
+/* VetCare application-wide visual system overrides.
+   Presentation only: no component state, handlers, routes, or data contracts are changed. */
+:root {
+  --vc-green: #246b4b;
+  --vc-green-deep: #194d37;
+  --vc-green-soft: #e8f1eb;
+  --vc-paper: #f7f5ef;
+  --vc-white: #fffefb;
+  --vc-stone: #e8e4da;
+  --vc-ink: #292e2b;
+  --vc-muted: #68716b;
+  --vc-line: #e4e3da;
+}
+body { background: var(--vc-paper); color: var(--vc-ink); }
+button, input, select, textarea { font-family: "Parkinsans", "Aptos", "Segoe UI", sans-serif; }
+a { text-underline-offset: 3px; }
+::selection { color: var(--vc-green-deep); background: #c9ddcf; }
+
+/* Authenticated workspace */
+.app-shell {
+  grid-template-columns: 258px minmax(0, 1fr);
+  background: var(--vc-paper);
+  color: var(--vc-ink);
+  font-family: "Parkinsans", "Aptos", "Segoe UI", sans-serif;
+}
+.app-sidebar {
+  width: 258px;
+  border-right: 1px solid rgba(255,255,255,.08);
+  background: #202b25;
+}
+.app-sidebar-brand { min-height: 57px; padding-bottom: 24px; }
+.app-brand-mark { border-color: rgba(185,209,192,.4); color: #b9d1c0; }
+.app-brand-name { font-size: 19px; letter-spacing: -.055em; }
+.app-brand-name > span { color: #a8c9b2; }
+.app-brand-name small { color: #aebbb1; font-size: 7px; letter-spacing: .17em; }
+.app-sidebar-group { margin-top: 21px; }
+.app-sidebar-group-label { color: #9eaaa1; font-size: 8px; letter-spacing: .16em; }
+.app-sidebar-link { min-height: 42px; border-radius: 7px; color: #c5cec7; font-size: 11px; }
+.app-sidebar-link:hover { background: rgba(255,255,255,.07); color: #fffefb; }
+.app-sidebar-link.is-active { background: #2e684c; color: #fffefb; box-shadow: inset 2px 0 #b9d1c0; }
+.app-sidebar-active-mark { width: 5px; height: 5px; }
+.app-sidebar-bottom { border-color: rgba(255,255,255,.12); }
+.app-account-avatar { border-color: rgba(185,209,192,.28); background: #304239; color: #c6ddcd; }
+.app-account-copy strong { color: #fffefb; }
+.app-account-copy small, .app-sidebar-footnote { color: #aebbb1; }
+.app-sidebar-logout { min-height: 39px; color: #c5cec7; }
+.app-sidebar-logout:hover { border-color: rgba(220,140,120,.22); background: rgba(220,140,120,.09); color: #f1c3b7; }
+
+.app-navbar {
+  min-height: 76px;
+  border-bottom-color: var(--vc-line);
+  padding-inline: clamp(22px, 3.4vw, 52px);
+  background: rgba(255,254,251,.92);
+  backdrop-filter: blur(16px);
+}
+.app-navbar-kicker { color: #78827a; font-size: 8px; letter-spacing: .17em; }
+.app-navbar-title h1 { color: var(--vc-ink); font-size: 21px; font-weight: 600; letter-spacing: -.05em; }
+.app-sidebar-toggle { border-color: var(--vc-line); background: var(--vc-white); }
+.app-sidebar-toggle:hover { border-color: #b9d1c0; background: var(--vc-green-soft); }
+.app-navbar-avatar { border-color: #d6e3d9; background: var(--vc-green-soft); color: var(--vc-green); }
+.app-navbar-account-copy strong { color: var(--vc-ink); }
+
+.app-shell .content.app-content { max-width: 1680px; padding: clamp(24px, 3.1vw, 46px); }
+.app-page-header { align-items: flex-end; margin-bottom: 28px; }
+.app-page-header h1 { color: var(--vc-ink); font-size: clamp(28px, 3vw, 39px); font-weight: 600; letter-spacing: -.065em; }
+.app-page-header p { color: var(--vc-muted); font-size: 12px; line-height: 1.7; }
+.app-breadcrumbs ol { color: #7b857e; }
+.app-breadcrumbs [aria-current="page"] { color: var(--vc-green); }
+
+.app-shell .button {
+  min-height: 41px;
+  border-radius: 7px;
+  padding-inline: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.app-shell .button-primary { border-color: var(--vc-green); background: var(--vc-green); color: #fffefb; box-shadow: 0 3px 8px rgba(36,107,75,.12); }
+.app-shell .button-primary:hover:not(:disabled) { border-color: var(--vc-green-deep); background: var(--vc-green-deep); box-shadow: 0 6px 14px rgba(36,107,75,.18); }
+.app-shell .button-light { border-color: #dcded6; background: var(--vc-white); color: #3e4942; }
+.app-shell .button-light:hover:not(:disabled) { border-color: #b9d1c0; background: var(--vc-green-soft); }
+.app-shell .button-danger { border-color: #9b493d; background: #9b493d; color: white; }
+.app-shell .button-danger:hover:not(:disabled) { background: #80382f; }
+.app-shell .text-button { color: var(--vc-green); }
+.app-shell .text-button:hover { color: var(--vc-green-deep); }
+
+.app-shell .panel, .app-shell .stat-card, .app-shell .mini-stat {
+  border: 1px solid var(--vc-line);
+  border-radius: 11px;
+  background: var(--vc-white);
+  box-shadow: 0 5px 18px rgba(35,47,39,.035);
+}
+.app-shell .panel { padding: 22px; }
+.app-shell .panel h2 { color: var(--vc-ink); font-size: 15px; }
+.app-shell .stat-card { padding: 19px; }
+.app-shell .stat-icon { border-color: #dce9df; background: var(--vc-green-soft); color: var(--vc-green); }
+.app-shell .stat-icon.blue, .app-shell .stat-icon.purple { border-color: #e1e7df; background: #f0f2eb; color: #536b58; }
+.app-shell .stat-icon.orange { border-color: #eee1ce; background: #f8f0e4; color: #916a35; }
+.app-shell .stat-label { color: #6f7972; font-size: 10px; }
+.app-shell .stat-value { color: var(--vc-ink); font-size: clamp(23px, 2vw, 30px); font-weight: 600; letter-spacing: -.06em; }
+.app-shell .stat-helper { color: #858d86; font-size: 9px; }
+.app-shell .mini-stat strong { color: var(--vc-ink); font-size: 22px; font-weight: 600; }
+
+.app-shell .table-wrap { border: 1px solid var(--vc-line); border-radius: 8px; background: var(--vc-white); }
+.app-shell table { min-width: 640px; }
+.app-shell th { border-bottom: 1px solid #e1e5dc; background: #f0f3ed; color: #69756d; font-size: 8px; letter-spacing: .11em; }
+.app-shell td { border-bottom-color: #eeeee8; color: #58635b; font-size: 10px; }
+.app-shell tbody tr:hover td { background: #fafbf8; }
+.app-shell td strong { color: #303a33; font-weight: 600; }
+.app-shell .badge { min-height: 23px; border-radius: 5px; font-size: 9px; }
+.app-shell .badge-success { border-color: #d7e8db; background: #edf5ef; color: #286044; }
+.app-shell .badge-warning { border-color: #eee2ce; background: #f8f1e5; color: #8b6738; }
+.app-shell .badge-danger { border-color: #f0dcd7; background: #fbefec; color: #934a3d; }
+.app-shell .search-box { min-height: 40px; border-color: #dedfd7; border-radius: 7px; background: var(--vc-white); }
+.app-shell .search-box:focus-within { border-color: #9dbda7; box-shadow: 0 0 0 3px rgba(36,107,75,.1); }
+.app-shell .form-grid input, .app-shell .form-grid select, .app-shell .login-form input {
+  min-height: 41px;
+  border-color: #dedfd7;
+  border-radius: 7px;
+  background: #fffefb;
+  color: var(--vc-ink);
+}
+.app-shell .form-grid input:focus, .app-shell .form-grid select:focus { border-color: #8fb29a; outline: 0; box-shadow: 0 0 0 3px rgba(36,107,75,.1); }
+.app-shell .modal { border: 1px solid var(--vc-line); border-radius: 12px; background: var(--vc-white); }
+.app-shell .modal-heading h2 { color: var(--vc-ink); font-size: 18px; }
+.app-shell .icon-button { background: #f0f2ed; color: #59645c; }
+.app-shell .info-strip { border: 1px solid #dce9df; background: #f1f6f1; color: #435a49; }
+.app-shell .total-preview strong { color: var(--vc-green); }
+.app-shell .empty-state { color: #7b857e; }
+.app-footer { border-top-color: var(--vc-line); color: #818a82; }
+.app-footer > span { color: var(--vc-green); }
+
+.dashboard-page .dashboard-stats .stat-card { border-color: var(--vc-line); border-radius: 11px; box-shadow: 0 5px 18px rgba(35,47,39,.035); }
+.dashboard-page .dashboard-stats .stat-card:hover { border-color: #cbd9cd; box-shadow: 0 10px 24px rgba(35,47,39,.07); }
+.dashboard-page .dashboard-panel { border-color: var(--vc-line); border-radius: 11px; box-shadow: 0 5px 18px rgba(35,47,39,.035); }
+.dashboard-page .dashboard-panel-heading h2 { color: var(--vc-ink); }
+.dashboard-section-label { color: var(--vc-green); }
+.dashboard-panel-link { color: var(--vc-green); }
+.dashboard-panel-link:hover { color: var(--vc-green-deep); }
+.dashboard-page .dashboard-sales-table th { background: #f0f3ed; }
+.dashboard-page .dashboard-sales-table tbody tr:hover td { background: #fafbf8; }
+.dashboard-empty-mark { border-color: #dce9df; background: var(--vc-green-soft); color: var(--vc-green); }
+
+/* Login surface keeps its existing form and authentication behavior intact. */
+.auth-login-page { background: var(--vc-paper); }
+.auth-story { background: #202b25; }
+.auth-story-copy h2 em { color: #b9d1c0; }
+.auth-eyebrow > span, .auth-story-footer i { background: #b9d1c0; }
+.auth-panel { background: var(--vc-paper); }
+.auth-card { border-color: var(--vc-line); border-radius: 12px; box-shadow: 0 18px 50px rgba(35,47,39,.055); }
+.auth-card-heading h1 > span { color: var(--vc-green); }
+.auth-field input:focus { border-color: #9dbda7; box-shadow: 0 0 0 3px rgba(36,107,75,.1); }
+.auth-submit { border-radius: 7px; background: var(--vc-green); }
+.auth-submit:hover:not(:disabled) { background: var(--vc-green-deep); }
+.auth-security-icon { border-color: #dce9df; background: var(--vc-green-soft); color: var(--vc-green); }
+.auth-card-footer a:hover { color: var(--vc-green); }
+
+/* Public landing page details */
+.welcome-page { background: var(--vc-paper); }
+.hero-primary-cta, .final-cta-button { border-radius: 6px; background: var(--vc-green); }
+.hero-primary-cta:hover, .final-cta-button:hover { background: var(--vc-green-deep); }
+.hero-copy h1 em, .inventory-intro h2 em { color: #b9d1c0; }
+.hero-eyebrow-line, .hero-assurance span, .hero-bottomline > i { background: #b9d1c0; }
+.platform-capability-rule { background: #deded5; }
+.inventory-showcase { background: #202b25; }
+.insights-showcase { background: #f0efe8; }
+.insights-dashboard { border-color: #dfe2d9; border-radius: 8px; background: #fffefb; }
+.final-cta-section { background: #e8e7de; }
+@media (max-width: 980px) {
+  .app-shell { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 680px) {
+  .app-shell .content.app-content { padding: 21px 16px; }
+  .app-shell .panel { padding: 16px; }
+  .app-navbar { background: rgba(255,254,251,.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *, .app-shell *::before, .app-shell *::after,
+  .welcome-page *, .welcome-page *::before, .welcome-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
