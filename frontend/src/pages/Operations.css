@@ -1,34 +1,34 @@
 /* Inventory operations surfaces — presentation only. */
-.operations-page { display:grid; gap:20px; min-width:0; }
-.operations-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
-.operations-metric { display:flex; align-items:center; gap:13px; min-width:0; padding:17px 19px; border:1px solid var(--vc-line,#e4e3da); border-radius:10px; background:var(--vc-white,#fffefb); box-shadow:0 5px 18px rgba(35,47,39,.03); }
-.operations-metric-icon { display:grid; place-items:center; flex:0 0 39px; height:39px; border:1px solid #dce9df; border-radius:9px; background:#e8f1eb; color:#246b4b; font-size:17px; }
-.operations-metric-copy { display:grid; gap:3px; min-width:0; }
-.operations-metric-copy span { color:#758078; font-size:10px; }
-.operations-metric-copy strong { color:#292e2b; font-size:21px; font-weight:600; letter-spacing:-.05em; }
-.operations-panel { overflow:hidden; padding:0!important; }
-.operations-panel-head { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:19px 21px; border-bottom:1px solid #e8e9e2; }
-.operations-panel-head > div { display:grid; gap:4px; }
-.operations-panel-head strong { color:#303a33; font-size:13px; font-weight:600; }
-.operations-panel-head span { color:#7b857e; font-size:10px; }
-.operations-table-wrap { border:0!important; border-radius:0!important; }
-.operations-primary-cell { display:grid; gap:3px; min-width:130px; }
-.operations-primary-cell strong { color:#303a33; font-size:11px; font-weight:600; }
-.operations-primary-cell small { color:#89928a; font-size:9px; }
-.operations-number { color:#414d44; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.operations-quantity { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
-.operations-quantity-dot { width:6px; height:6px; border-radius:50%; background:#4c8b62; }
-.operations-quantity.is-low .operations-quantity-dot { background:#bd8b45; }
-.operations-quantity strong { color:#465248; font-size:10px; font-weight:600; }
-.operations-empty { display:grid; justify-items:center; gap:7px; padding:48px 20px; text-align:center; }
-.operations-empty-mark { display:grid; place-items:center; width:43px; height:43px; margin-bottom:5px; border:1px solid #dce9df; border-radius:12px; background:#e8f1eb; color:#246b4b; font-size:18px; }
-.operations-empty strong { color:#303a33; font-size:12px; }
-.operations-empty p { max-width:360px; margin:0; color:#7b857e; font-size:10px; line-height:1.65; }
-.operations-feedback { padding:12px 16px; color:#7b857e; font-size:11px; }
-.operations-feedback.is-error { border-left:3px solid #a44c40; background:#fbefec; color:#934a3d; }
-.operations-date { color:#657168; font-size:10px; white-space:nowrap; }
-.operations-direction { display:inline-flex; align-items:center; min-height:23px; padding:0 8px; border:1px solid #d7e8db; border-radius:5px; background:#edf5ef; color:#286044; font-size:9px; font-weight:600; }
-.operations-direction.is-out { border-color:#eee2ce; background:#f8f1e5; color:#8b6738; }
+.operations-page{display:grid;gap:20px;min-width:0}
+.operations-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.operations-metric{display:flex;align-items:center;gap:13px;min-width:0;padding:17px 19px;border:1px solid var(--vc-line,#e4e3da);border-radius:10px;background:var(--vc-white,#fffefb);box-shadow:0 5px 18px rgba(35,47,39,.03)}
+.operations-metric-icon{display:grid;place-items:center;flex:0 0 39px;height:39px;border:1px solid #dce9df;border-radius:9px;background:#e8f1eb;color:#246b4b;font-size:17px}
+.operations-metric-copy{display:grid;gap:3px;min-width:0}
+.operations-metric-copy span{color:#758078;font-size:10px}
+.operations-metric-copy strong{color:#292e2b;font-size:21px;font-weight:600;letter-spacing:-.05em}
+.operations-panel{overflow:hidden;padding:0!important}
+.operations-panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 21px;border-bottom:1px solid #e8e9e2}
+.operations-panel-head>div{display:grid;gap:4px}
+.operations-panel-head strong{color:#303a33;font-size:13px;font-weight:600}
+.operations-panel-head span{color:#7b857e;font-size:10px}
+.operations-table-wrap{border:0!important;border-radius:0!important}
+.operations-primary-cell{display:grid;gap:3px;min-width:130px}
+.operations-primary-cell strong{color:#303a33;font-size:11px;font-weight:600}
+.operations-primary-cell small{color:#89928a;font-size:9px}
+.operations-number{color:#414d44;font-variant-numeric:tabular-nums;white-space:nowrap}
+.operations-quantity{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.operations-quantity-dot{width:6px;height:6px;border-radius:50%;background:#4c8b62}
+.operations-quantity.is-low .operations-quantity-dot{background:#bd8b45}
+.operations-quantity strong{color:#465248;font-size:10px;font-weight:600}
+.operations-empty{display:grid;justify-items:center;gap:7px;padding:48px 20px;text-align:center}
+.operations-empty-mark{display:grid;place-items:center;width:43px;height:43px;margin-bottom:5px;border:1px solid #dce9df;border-radius:12px;background:#e8f1eb;color:#246b4b;font-size:18px}
+.operations-empty strong{color:#303a33;font-size:12px}
+.operations-empty p{max-width:360px;margin:0;color:#7b857e;font-size:10px;line-height:1.65}
+.operations-feedback{padding:12px 16px;color:#7b857e;font-size:11px}
+.operations-feedback.is-error{border-left:3px solid #a44c40;background:#fbefec;color:#934a3d}
+.operations-date{color:#657168;font-size:10px;white-space:nowrap}
+.operations-direction{display:inline-flex;align-items:center;min-height:23px;padding:0 8px;border:1px solid #d7e8db;border-radius:5px;background:#edf5ef;color:#286044;font-size:9px;font-weight:600}
+.operations-direction.is-out{border-color:#eee2ce;background:#f8f1e5;color:#8b6738}
 @media(max-width:900px){.operations-panel-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:680px){.operations-page{gap:14px}.operations-metrics{gap:8px}.operations-metric{align-items:flex-start;flex-direction:column;gap:9px;padding:12px}.operations-metric-icon{width:31px;height:31px;flex-basis:31px;font-size:14px}.operations-metric-copy span{font-size:9px}.operations-metric-copy strong{font-size:17px}.operations-panel-head{padding:16px}.operations-empty{padding:38px 16px}}
 @media(max-width:390px){.operations-metrics{grid-template-columns:1fr}.operations-metric{align-items:center;flex-direction:row}}
