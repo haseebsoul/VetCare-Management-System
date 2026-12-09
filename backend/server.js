@@ -11,6 +11,7 @@ const userRoutes = require("./routes/userRoutes");
 const productRoutes = require("./routes/productRoutes");
 const supplierRoutes = require("./routes/supplierRoutes");
 const stockRoutes = require("./routes/stockRoutes");
+const saleRoutes = require("./routes/saleRoutes");
 
 
 const app = express();
@@ -32,6 +33,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/suppliers", supplierRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/stock", stockRoutes);
+app.use("/api/sales", saleRoutes);
 
 
 // Start server
