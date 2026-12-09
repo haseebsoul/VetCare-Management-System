@@ -54,8 +54,14 @@ export default function Sales() {
   const [showSaleForm, setShowSaleForm] = useState(false);
   const [search, setSearch] = useState("");
 
-  const salesList = Array.isArray(sales) ? sales : [];
-  const productList = Array.isArray(products) ? products : [];
+  const salesList = useMemo(
+    () => (Array.isArray(sales) ? sales : []),
+    [sales]
+  );
+  const productList = useMemo(
+    () => (Array.isArray(products) ? products : []),
+    [products]
+  );
 
   const saleableProducts = useMemo(
     () =>
