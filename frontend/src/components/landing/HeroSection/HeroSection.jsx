@@ -27,8 +27,7 @@ export default function HeroSection() {
           <img className="hero-photo" src="/assets/images/hero-vetcare.jpg" alt="A veterinarian gently examining a dog in a clinic" />
           <div className="hero-photo-shade" />
           <div className="hero-photo-caption"><span>CARE, WITHOUT THE CLUTTER</span><b>A calmer way to run the shop behind it.</b></div>
-          <div className="hero-live-note"><span className="hero-live-mark">V</span><span><b>VetCare workspace</b><small>Products / suppliers / stock</small></span><i className="hero-arrow" aria-hidden="true" /></div>
-          <DashboardPreview />
+
         </div>
       </div>
       <div className="hero-capability-grid" aria-label="What VetCare helps you manage">
