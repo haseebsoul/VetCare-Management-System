@@ -81,5 +81,7 @@ test("opens the sale form and records a sale through the context handler", async
       paymentMethod: "Cash"
     });
   });
-  expect(screen.queryByRole("heading", { name: /record sale/i })).not.toBeInTheDocument();
+  await waitFor(() => {
+    expect(screen.queryByRole("heading", { name: /record sale/i })).not.toBeInTheDocument();
+  });
 });
