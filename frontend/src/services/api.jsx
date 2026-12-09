@@ -84,3 +84,12 @@ export const receiveStock = stock =>
     method: "POST",
     body: JSON.stringify(stock)
   });
+
+// Sales
+export const getSales = () => apiRequest("/sales");
+
+export const createSale = sale =>
+  apiRequest("/sales", {
+    method: "POST",
+    body: JSON.stringify(sale)
+  });
