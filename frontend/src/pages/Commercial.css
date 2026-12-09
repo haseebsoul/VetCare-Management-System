@@ -49,3 +49,15 @@
 @media(max-width:760px){.commerce-page{gap:15px}.commerce-metrics{gap:9px}.commerce-metric{align-items:flex-start;flex-direction:column;gap:9px;padding:13px}.commerce-metric-icon{width:33px;height:33px;flex-basis:33px}.commerce-metric strong{font-size:18px}.commerce-metric small{display:none}.supplier-directory{padding:13px}.commerce-panel-heading{align-items:flex-start;padding:16px}.commerce-toolbar{padding:11px 13px}}
 @media(max-width:560px){.commerce-metrics{grid-template-columns:1fr}.commerce-metric{align-items:center;flex-direction:row}.commerce-metric small{display:block}.supplier-directory{grid-template-columns:1fr}.supplier-record{padding:15px}.sales-connection-notice{padding:13px}.commerce-empty{padding:36px 16px}}
 @media(prefers-reduced-motion:reduce){.supplier-record{transition:none}}
+
+/* Live sales history and transaction status. */
+.sales-stock-notice{display:grid;gap:5px;padding:14px 17px;border:1px solid #eadfc9;border-radius:9px;background:#faf6ed}
+.sales-stock-notice strong{color:#665333;font-size:11px;font-weight:600}
+.sales-stock-notice p{margin:0;color:#7e7057;font-size:10px;line-height:1.6}
+.commerce-sales-table-wrap{border:0!important;border-radius:0!important}
+.commerce-sales-table-wrap table{min-width:760px}
+.commerce-sale-items{max-width:330px;white-space:normal;line-height:1.6}
+.commerce-payment-label{display:inline-flex;align-items:center;min-height:23px;padding:0 8px;border:1px solid #dce9df;border-radius:5px;background:#f1f6f1;color:#486b51;font-size:9px;font-weight:600}
+.commerce-sale-total{color:#303a33;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+@media(max-width:560px){.sales-stock-notice{padding:12px 14px}.commerce-sales-table-wrap table{min-width:700px}}
+
