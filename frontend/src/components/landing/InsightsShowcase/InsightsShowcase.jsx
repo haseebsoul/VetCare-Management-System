@@ -14,8 +14,8 @@ export default function InsightsShowcase() {
         </div>
       </div>
 
-      <div className="insights-preview-wrap">
-        <div className="insights-dashboard" aria-label="Preview of the actual VetCare dashboard layout">
+      <div className="insights-preview-wrap" role="group" aria-label="Illustrative VetCare dashboard preview">
+        <div className="insights-dashboard" role="group" aria-label="Illustrative dashboard and reports preview">
           <div className="insights-dashboard-head">
             <div><span>SHOP WORKSPACE</span><b>Dashboard</b></div>
             <span className="insights-dashboard-avatar" aria-hidden="true">VC</span>
