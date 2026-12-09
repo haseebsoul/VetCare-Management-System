@@ -14,7 +14,9 @@ import {
   deleteProduct as deleteProductAPI,
   createSupplier,
   updateSupplier,
-  receiveStock as receiveStockAPI
+  receiveStock as receiveStockAPI,
+  getSales,
+  createSale as createSaleAPI
 } from "../services/api";
 
 const VetCareContext = createContext(null);
@@ -33,9 +35,10 @@ export function VetCareProvider({ children }) {
     setError("");
 
     try {
-      const [productData, supplierData] = await Promise.all([
+      const [productData, supplierData, salesData] = await Promise.all([
         getProducts(),
-        getSuppliers()
+        getSuppliers(),
+        getSales()
       ]);
 
       // Convert MongoDB IDs into the id property used by the UI
@@ -52,6 +55,12 @@ export function VetCareProvider({ children }) {
       setSuppliers(supplierData.map(supplier => ({
         ...supplier,
         id: supplier._id || supplier.id
+      })));
+
+      // Normalize sale IDs while retaining the backend's saved sale snapshots.
+      setSales(salesData.map(sale => ({
+        ...sale,
+        id: sale._id || sale.id
       })));
     } catch (err) {
       setError(err.message);
@@ -129,6 +138,20 @@ export function VetCareProvider({ children }) {
     await loadData();
   }
 
+  // Record a sale through the backend's atomic FIFO stock workflow.
+  async function recordSale(sale) {
+    const result = await createSaleAPI({
+      productId: sale.productId,
+      quantity: Number(sale.quantity),
+      paymentMethod: sale.paymentMethod
+    });
+
+    // Refresh products so the reduced batch quantities appear immediately.
+    await loadData();
+
+    return result.sale;
+  }
+
   // Receive stock and save it in MongoDB
   async function addStock(stock) {
     await receiveStockAPI({
@@ -158,7 +181,8 @@ export function VetCareProvider({ children }) {
         saveProduct,
         deleteProduct,
         saveSupplier,
-        addStock
+        addStock,
+        recordSale
       }}
     >
       {children}
