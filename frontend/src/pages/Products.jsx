@@ -41,7 +41,7 @@ export default function Products({ category }) {
       const matchesStock =
         stockFilter === "all" ||
         (stockFilter === "low" && stock <= Number(product.minStockLevel || 0)) ||
-        (stockFilter === "available" && stock > Number(product.minStockLevel || 0));
+        (stockFilter === "available" && stock > 0);
       return matchesSearch && matchesStock;
     });
   }, [categoryProducts, search, stockFilter]);
@@ -125,7 +125,7 @@ export default function Products({ category }) {
         <div className="products-filters" role="group" aria-label="Filter products by stock">
           {[
             { value: "all", label: "All items" },
-            { value: "available", label: "In stock" },
+            { value: "available", label: "Available" },
             { value: "low", label: "Low stock" }
           ].map(filter => (
             <button
