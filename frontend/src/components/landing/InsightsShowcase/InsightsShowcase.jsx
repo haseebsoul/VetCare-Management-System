@@ -34,12 +34,12 @@ export default function InsightsShowcase() {
             </section>
             <section className="insights-preview-panel insights-preview-snapshot">
               <div className="insights-preview-panel-heading"><span><b>Shop snapshot</b><small>Workspace records</small></span></div>
-              {["Medicines", "Animal feed", "Suppliers", "Sales records"].map(item => <div className="insights-snapshot-line" key={item}><span>{item}</span><b>—</b></div>)}
+              {["Medicines", "Animal feed", "Supplements", "Suppliers", "Sales records"].map(item => <div className="insights-snapshot-line" key={item}><span>{item}</span><b>—</b></div>)}
             </section>
           </div>
           <section className="insights-preview-sales">
             <div className="insights-preview-panel-heading"><span><b>Recent sales</b><small>Latest recorded transactions</small></span><i>SALES</i></div>
-            <div className="insights-sales-columns"><span>SALE ID</span><span>DATE</span><span>ITEMS</span><span>TOTAL</span></div>
+            <div className="insights-sales-columns"><span>SALE ID</span><span>DATE</span><span>ITEMS</span><span>PAYMENT</span><span>TOTAL</span></div>
             <p>Recent transactions from your connected shop appear here.</p>
           </section>
           <p className="insights-disclaimer">Interface layout follows the existing dashboard. Values are intentionally not fabricated.</p>
