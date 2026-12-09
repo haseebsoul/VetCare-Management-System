@@ -9,7 +9,10 @@ export default function Suppliers() {
   const [modal, setModal] = useState(null);
   const [search, setSearch] = useState("");
 
-  const supplierList = Array.isArray(suppliers) ? suppliers : [];
+  const supplierList = useMemo(
+    () => (Array.isArray(suppliers) ? suppliers : []),
+    [suppliers]
+  );
 
   const filteredSuppliers = useMemo(() => {
     const query = search.trim().toLowerCase();
