@@ -41,7 +41,7 @@ test("submits a validated sale with the chosen payment method", async () => {
     });
   });
 
-  expect(onClose).toHaveBeenCalledTimes(1);
+  await waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
 });
 
 test("shows the backend error and keeps the sale form open", async () => {
