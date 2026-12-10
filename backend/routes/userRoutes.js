@@ -8,7 +8,8 @@ const {
   logout,
   getMembers,
   createMember,
-  updateMember
+  updateMember,
+  changePassword
 } = require("../controllers/userController");
 const protect = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/authorizeRoles");
@@ -21,6 +22,7 @@ router.post("/register", registrationLimit, registerShop);
 router.post("/login", loginLimit, login);
 
 router.get("/profile", protect, getProfile);
+router.post("/change-password", protect, changePassword);
 router.post("/logout", protect, logout);
 
 // The shop owner is the only role that can provision or manage members.
