@@ -1,70 +1,87 @@
-# Getting Started with Create React App
+# VetCare — Veterinary Shop Management
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+VetCare is a MERN application for veterinary retailers. The multi-shop version gives each business a private workspace for products, suppliers, stock batches, sales, stock history and reports.
 
-## Available Scripts
+## Main features
 
-In the project directory, you can run:
+- Public shop registration and owner login.
+- Isolated shop workspaces backed by MongoDB organization ownership.
+- Owner, Manager and Staff roles enforced by backend middleware.
+- Owner-managed employee accounts and shop profile.
+- Product and supplier management.
+- Batch-level stock receiving and expiry tracking.
+- Sales with server-side pricing and FIFO batch deduction.
+- Stock movement history and reports.
+- Responsive public landing page and protected management workspace.
 
-### `npm start`
+## Tech stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React and React Router
+- Node.js and Express
+- MongoDB Atlas and Mongoose
+- JWT authentication and bcrypt password hashing
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Setup
 
-### `npm test`
+Read **[docs/MULTI_SHOP_PLATFORM.md](docs/MULTI_SHOP_PLATFORM.md)** before using the multi-shop branch against an existing database.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Backend:
 
-### `npm run build`
+```powershell
+cd backend
+npm install
+copy .env.example .env
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Frontend (in another terminal):
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```powershell
+cd frontend
+npm install
+copy .env.example .env
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Set the required values in both environment files. Never commit real database credentials or JWT secrets.
 
-### `npm run eject`
+### Existing single-shop data
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Back up MongoDB Atlas, then run the one-time migration before starting the new backend:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```powershell
+cd backend
+npm run migrate:tenants
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+The migration assigns the existing admin and the existing shop's products, suppliers, batches, transactions and sales to **VetCare Main Shop**. The existing admin's email and password are preserved.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Start the app
 
-## Learn More
+Backend:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```powershell
+cd backend
+npm run dev
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Frontend:
 
-### Code Splitting
+```powershell
+cd frontend
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Open `http://localhost:3000/welcome`. New businesses use **Create Shop**. Existing users use **Login**.
 
-### Analyzing the Bundle Size
+## Roles
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+| Role | Main permissions |
+|---|---|
+| Owner | Full shop access; manage shop profile and team |
+| Manager | Products, suppliers, stock receiving, sales and reports |
+| Staff | Read shop data and record sales |
 
-### Making a Progressive Web App
+All tenant data access is enforced by the backend using the authenticated account's organization, not a browser-supplied shop ID.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Production readiness
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The first multi-shop implementation still needs email verification, email-based password recovery, a shared rate-limit store, bot protection, billing if required, and automated cross-tenant security tests before unrestricted public launch. See **[docs/MULTI_SHOP_PLATFORM.md](docs/MULTI_SHOP_PLATFORM.md)** for deployment and migration details.
