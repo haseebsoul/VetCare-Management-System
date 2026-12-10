@@ -30,3 +30,152 @@
 @media(max-width:680px){.reports-page{gap:15px}.reports-overview{gap:9px}.reports-metric{min-height:118px;gap:10px;padding:14px}.reports-metric-icon{width:32px;height:32px;flex-basis:32px}.reports-metric-copy strong{font-size:22px}.reports-panel-heading{align-items:flex-start;padding:17px}.reports-category-list{padding:2px 17px}}
 @media(max-width:390px){.reports-overview{grid-template-columns:1fr}.reports-metric{align-items:center;min-height:91px}.reports-metric-copy strong{font-size:23px}.reports-panel-total{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.reports-page *{scroll-behavior:auto}}
+
+/* Phase 3G — print-ready reports layout. */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  #root {
+    min-width: 0 !important;
+    background: #fff !important;
+    color: #222 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Remove application chrome; print only the report content. */
+  .app-sidebar,
+  .app-sidebar-backdrop,
+  .app-navbar,
+  .app-footer,
+  .app-page-heading-action,
+  .app-breadcrumbs {
+    display: none !important;
+  }
+
+  .app-shell,
+  .app-main,
+  .app-shell .content.app-content,
+  .reports-page {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .reports-page {
+    gap: 0 !important;
+  }
+
+  .reports-page .app-page-header {
+    margin: 0 0 9mm !important;
+    padding: 0 0 5mm !important;
+    border-bottom: 1px solid #cfd5cf !important;
+    break-after: avoid-page;
+  }
+
+  .reports-page .app-page-header h1 {
+    color: #202b25 !important;
+    font-size: 25pt !important;
+    line-height: 1.15 !important;
+  }
+
+  .reports-page .app-page-header p {
+    max-width: none !important;
+    margin-top: 2mm !important;
+    color: #59645c !important;
+    font-size: 9pt !important;
+  }
+
+  .reports-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 4mm !important;
+    margin-bottom: 7mm !important;
+  }
+
+  .reports-metric,
+  .reports-panel {
+    break-inside: avoid-page;
+    border: 1px solid #d9ded8 !important;
+    border-radius: 2mm !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .reports-metric {
+    min-height: 27mm !important;
+    padding: 4mm !important;
+  }
+
+  .reports-metric-icon {
+    border: 1px solid #d9ded8 !important;
+    background: #f3f6f2 !important;
+    color: #315b40 !important;
+  }
+
+  .reports-metric-label,
+  .reports-metric-copy small {
+    color: #4e5951 !important;
+  }
+
+  .reports-metric-copy strong {
+    color: #202b25 !important;
+    font-size: 18pt !important;
+  }
+
+  .reports-panel-heading {
+    padding: 5mm !important;
+    border-bottom: 1px solid #d9ded8 !important;
+  }
+
+  .reports-section-eyebrow {
+    color: #315b40 !important;
+  }
+
+  .reports-panel-heading h2 {
+    color: #202b25 !important;
+    font-size: 13pt !important;
+  }
+
+  .reports-panel-heading p {
+    color: #59645c !important;
+    font-size: 8pt !important;
+  }
+
+  .reports-category-list {
+    padding: 1mm 5mm !important;
+  }
+
+  .reports-category-row {
+    min-height: 13mm !important;
+    border-bottom: 1px solid #e5e9e4 !important;
+    break-inside: avoid;
+  }
+
+  .reports-category-mark {
+    border-color: #d9ded8 !important;
+    background: #f3f6f2 !important;
+    color: #315b40 !important;
+  }
+
+  .reports-category-name,
+  .reports-category-row > strong {
+    color: #202b25 !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
+
