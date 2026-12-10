@@ -1,40 +1,15 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useVetCare } from "../context/VetCareContext";
 import PageHeader from "../components/PageHeader";
 import SupplierForm from "../components/SupplierForm";
 import "./Commercial.css";
 
 export default function Suppliers() {
-  const { suppliers = [], saveSupplier, loading, error } = useVetCare();
+  const { suppliers, saveSupplier } = useVetCare();
   const [modal, setModal] = useState(null);
-  const [search, setSearch] = useState("");
 
-  const supplierList = useMemo(
-    () => (Array.isArray(suppliers) ? suppliers : []),
-    [suppliers]
-  );
-
-  const filteredSuppliers = useMemo(() => {
-    const query = search.trim().toLowerCase();
-
-    return supplierList
-      .filter(supplier => {
-        if (!query) return true;
-
-        return [
-          supplier.name,
-          supplier.phone,
-          supplier.email,
-          supplier.address
-        ]
-          .filter(Boolean)
-          .some(value => String(value).toLowerCase().includes(query));
-      })
-      .sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
-  }, [supplierList, search]);
-
-  const emailContacts = supplierList.filter(supplier => supplier.email).length;
-  const phoneContacts = supplierList.filter(supplier => supplier.phone).length;
+  const emailContacts = suppliers.filter(supplier => supplier.email).length;
+  const phoneContacts = suppliers.filter(supplier => supplier.phone).length;
 
   return (
     <main className="commerce-page">
@@ -57,11 +32,10 @@ export default function Suppliers() {
           <span className="commerce-metric-icon" aria-hidden="true">▤</span>
           <div>
             <span>Total suppliers</span>
-            <strong>{supplierList.length}</strong>
+            <strong>{suppliers.length}</strong>
             <small>Saved supplier records</small>
           </div>
         </article>
-
         <article className="commerce-metric">
           <span className="commerce-metric-icon" aria-hidden="true">@</span>
           <div>
@@ -70,7 +44,6 @@ export default function Suppliers() {
             <small>Suppliers with an email address</small>
           </div>
         </article>
-
         <article className="commerce-metric">
           <span className="commerce-metric-icon" aria-hidden="true">☎</span>
           <div>
@@ -88,65 +61,37 @@ export default function Suppliers() {
             <p>Contact information stored in your VetCare workspace.</p>
           </div>
           <span className="commerce-count">
-            {supplierList.length} {supplierList.length === 1 ? "record" : "records"}
+            {suppliers.length} {suppliers.length === 1 ? "record" : "records"}
           </span>
         </div>
 
-        <div className="commerce-toolbar">
-          <label className="commerce-search">
-            <span aria-hidden="true">⌕</span>
-            <input
-              type="search"
-              value={search}
-              onChange={event => setSearch(event.target.value)}
-              placeholder="Search name, phone, email or address"
-              aria-label="Search suppliers"
-            />
-          </label>
-        </div>
-
-        {error && (
-          <div className="commerce-feedback is-error" role="alert">
-            {error}
-          </div>
-        )}
-
-        {loading && supplierList.length === 0 ? (
-          <div className="commerce-empty">
-            <span className="commerce-empty-mark" aria-hidden="true">…</span>
-            <strong>Loading suppliers</strong>
-            <p>Retrieving supplier records from the database.</p>
-          </div>
-        ) : filteredSuppliers.length > 0 ? (
+        {suppliers.length > 0 ? (
           <div className="supplier-directory">
-            {filteredSuppliers.map(supplier => {
+            {suppliers.map(supplier => {
               const supplierName = supplier.name || "Unnamed supplier";
 
               return (
-                <article className="supplier-record" key={supplier.id || supplier._id || supplierName}>
+                <article className="supplier-record" key={supplier.id}>
                   <div className="supplier-record-top">
                     <span className="supplier-record-avatar" aria-hidden="true">
                       {supplierName.charAt(0).toUpperCase()}
                     </span>
                     <span className="supplier-record-status">Saved record</span>
                   </div>
-
                   <h3>{supplierName}</h3>
                   <p className="supplier-record-address">
-                    {supplier.address || "No address provided"}
+                    {supplier.address || "Address not provided"}
                   </p>
-
                   <div className="supplier-record-contacts">
                     <div>
                       <span className="supplier-contact-icon" aria-hidden="true">☎</span>
-                      <span>{supplier.phone || "Phone not provided"}</span>
+                      <span>{supplier.phone || "No phone"}</span>
                     </div>
                     <div>
                       <span className="supplier-contact-icon" aria-hidden="true">@</span>
-                      <span>{supplier.email || "Email not provided"}</span>
+                      <span>{supplier.email || "No email"}</span>
                     </div>
                   </div>
-
                   <button
                     className="button button-light button-small supplier-edit-button"
                     type="button"
@@ -162,28 +107,22 @@ export default function Suppliers() {
         ) : (
           <div className="commerce-empty">
             <span className="commerce-empty-mark" aria-hidden="true">▤</span>
-            <strong>{search ? "No matching suppliers" : "No suppliers added yet"}</strong>
-            <p>
-              {search
-                ? "Try a different search term or clear the search field."
-                : "Add a supplier to keep business and contact details available while managing stock."}
-            </p>
-            {!search && (
-              <button
-                className="button button-primary"
-                type="button"
-                onClick={() => setModal({})}
-              >
-                Add your first supplier
-              </button>
-            )}
+            <strong>No suppliers added yet</strong>
+            <p>Add a supplier to keep business and contact details available while managing stock.</p>
+            <button
+              className="button button-primary"
+              type="button"
+              onClick={() => setModal({})}
+            >
+              Add your first supplier
+            </button>
           </div>
         )}
       </section>
 
       {modal && (
         <SupplierForm
-          initial={modal.id || modal._id ? modal : null}
+          initial={modal.id ? modal : null}
           onClose={() => setModal(null)}
           onSave={saveSupplier}
         />
