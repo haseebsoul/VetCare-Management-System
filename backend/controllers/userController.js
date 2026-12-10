@@ -47,7 +47,8 @@ const makeSlug = name => {
 
 // Public registration creates a new isolated shop and its first owner.
 exports.registerShop = async (req, res) => {
-  let organization;\n  let createdUser;
+  let organization;
+  let createdUser;
 
   try {
     const shopName = String(req.body.shopName || "").trim();
