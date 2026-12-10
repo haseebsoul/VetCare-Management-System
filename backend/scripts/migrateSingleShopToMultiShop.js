@@ -60,9 +60,9 @@ async function migrate() {
     );
 
     for (const Model of legacyCollections) {
-      const result = await Model.updateMany(unassignedFilter, {
-        $set: { organization: organization._id }
-      });
+      const update = { organization: organization._id };
+      if (Model === Sale) update.createdBy = firstLegacyUser._id;
+      const result = await Model.updateMany(unassignedFilter, { $set: update });
       console.log(`Assigned ${result.modifiedCount} ${Model.modelName} record(s).`);
     }
 
