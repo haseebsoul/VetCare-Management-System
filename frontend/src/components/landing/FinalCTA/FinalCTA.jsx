@@ -12,7 +12,7 @@ const questions = [
   },
   {
     question: "How do I open my workspace?",
-    answer: "Choose Login or Get Started to continue to the existing VetCare sign-in page."
+    answer: "Choose Create Shop to register a new business workspace, or Login if your shop already has an account."
   }
 ];
 
@@ -24,7 +24,7 @@ export default function FinalCTA() {
           <p className="landing-section-kicker" id="faq-label"><span>07</span> BEFORE YOU GET STARTED</p>
           <h2 id="faq-title">A few useful<br /><em>details.</em></h2>
           <p>Know what VetCare covers and what to expect when you open your workspace.</p>
-          <Link className="final-cta-button" to="/login">Get Started <span className="landing-arrow" aria-hidden="true" /></Link>
+          <Link className="final-cta-button" to="/register">Create your shop <span className="landing-arrow" aria-hidden="true" /></Link>
         </div>
         <div className="faq-list">
           {questions.map((item, index) => (
