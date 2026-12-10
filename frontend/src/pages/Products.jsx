@@ -5,14 +5,13 @@ import SearchBar from "../components/SearchBar";
 import ProductForm from "../components/ProductForm";
 import "./Products.css";
 
-// Keep stock derived from the existing batch data; no inventory values are fabricated.
+// Stock is displayed from the product's existing batch records.
 const getProductStock = product =>
   (product.batches || []).reduce((total, batch) => total + Number(batch.quantity || 0), 0);
 
 export default function Products({ category }) {
   const { products, saveProduct, deleteProduct } = useVetCare();
   const [search, setSearch] = useState("");
-  const [stockFilter, setStockFilter] = useState("all");
   const [modal, setModal] = useState(null);
 
   const categoryProducts = useMemo(
@@ -20,6 +19,7 @@ export default function Products({ category }) {
     [products, category]
   );
 
+  // These figures summarize existing records for display only.
   const summary = useMemo(() => {
     const lowStock = categoryProducts.filter(
       product => getProductStock(product) <= Number(product.minStockLevel || 0)
@@ -31,34 +31,34 @@ export default function Products({ category }) {
     return { total: categoryProducts.length, lowStock, totalUnits };
   }, [categoryProducts]);
 
-  const filtered = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    return categoryProducts.filter(product => {
-      const matchesSearch = `${product.name || ""} ${product.brand || ""} ${product.category || ""} ${product.type || ""}`
+  // Preserve the existing catalogue search and category filtering behavior.
+  const filtered = useMemo(
+    () => products.filter(product =>
+      (!category || product.category === category) &&
+      `${product.name} ${product.brand} ${product.category}`
         .toLowerCase()
-        .includes(query);
-      const stock = getProductStock(product);
-      const matchesStock =
-        stockFilter === "all" ||
-        (stockFilter === "low" && stock <= Number(product.minStockLevel || 0)) ||
-        (stockFilter === "available" && stock > 0);
-      return matchesSearch && matchesStock;
-    });
-  }, [categoryProducts, search, stockFilter]);
+        .includes(search.toLowerCase())
+    ),
+    [products, category, search]
+  );
 
   const title = category === "Medicine"
     ? "Medicines"
     : category === "Animal Feed"
       ? "Animal feed"
       : "Products";
-  const singular = category === "Medicine" ? "medicine" : category === "Animal Feed" ? "feed item" : "product";
+  const singular = category === "Medicine"
+    ? "medicine"
+    : category === "Animal Feed"
+      ? "feed item"
+      : "product";
 
   async function handleDelete(product) {
-    if (!window.confirm(`Delete "${product.name}" from the catalogue?`)) return;
+    if (!window.confirm("Delete this product from the catalogue?")) return;
     try {
       await deleteProduct(product.id);
     } catch (error) {
-      window.alert(error.message);
+      alert(error.message);
     }
   }
 
@@ -114,30 +114,12 @@ export default function Products({ category }) {
             <SearchBar
               value={search}
               onChange={setSearch}
-              placeholder="Search name, brand or type..."
+              placeholder="Search by product, brand or category"
             />
             <span className="products-result-count" aria-live="polite">
-              {filtered.length} of {categoryProducts.length} items
+              {filtered.length} products
             </span>
           </div>
-        </div>
-
-        <div className="products-filters" role="group" aria-label="Filter products by stock">
-          {[
-            { value: "all", label: "All items" },
-            { value: "available", label: "Available" },
-            { value: "low", label: "Low stock" }
-          ].map(filter => (
-            <button
-              key={filter.value}
-              type="button"
-              className="products-filter"
-              aria-pressed={stockFilter === filter.value}
-              onClick={() => setStockFilter(filter.value)}
-            >
-              {filter.label}
-            </button>
-          ))}
         </div>
 
         <div className="table-wrap products-table-wrap">
@@ -157,7 +139,7 @@ export default function Products({ category }) {
             <tbody>
               {filtered.map(product => {
                 const stock = getProductStock(product);
-                const isLow = stock <= Number(product.minStockLevel || 0);
+                const isLow = stock <= product.minStockLevel;
                 return (
                   <tr key={product.id}>
                     <td>
@@ -167,24 +149,29 @@ export default function Products({ category }) {
                         </span>
                         <span className="product-name-copy">
                           <strong>{product.name}</strong>
-                          <small>{product.type || "General item"}</small>
+                          <small>{product.type || "—"}</small>
                         </span>
                       </div>
                     </td>
-                    <td>{product.category || "—"}</td>
+                    <td>{product.category}</td>
                     <td>{product.brand || "—"}</td>
-                    <td>{product.unit || "—"}</td>
-                    <td><span className="product-price">Rs. {Number(product.purchasePrice || 0).toLocaleString()}</span></td>
-                    <td><span className="product-price">Rs. {Number(product.salePrice || 0).toLocaleString()}</span></td>
+                    <td>{product.unit}</td>
+                    <td><span className="product-price">Rs. {product.purchasePrice}</span></td>
+                    <td><span className="product-price">Rs. {product.salePrice}</span></td>
                     <td>
                       <span className={`product-stock ${isLow ? "is-low" : ""}`}>
                         <span className="product-stock-dot" aria-hidden="true" />
-                        <strong>{stock} {product.unit || "units"}</strong>
+                        <strong>{stock}</strong>
                       </span>
                     </td>
                     <td>
                       <div className="products-actions">
-                        <button className="text-button" type="button" aria-label={`Edit ${product.name} details`} onClick={() => setModal(product)}>
+                        <button
+                          className="text-button"
+                          type="button"
+                          aria-label={`Edit ${product.name} details`}
+                          onClick={() => setModal(product)}
+                        >
                           Edit
                         </button>
                         <button
@@ -206,27 +193,11 @@ export default function Products({ category }) {
           {!filtered.length && (
             <div className="products-empty">
               <span className="products-empty-mark" aria-hidden="true">⌕</span>
-              <strong>
-                {categoryProducts.length === 0
-                  ? `No ${title.toLowerCase()} yet`
-                  : "No matching items"}
-              </strong>
-              <p>
-                {categoryProducts.length === 0
-                  ? `Add your first ${singular} to start building this catalogue.`
-                  : "Try a different search term or stock filter."}
-              </p>
+              <strong>{categoryProducts.length === 0 ? "No products found." : "No matching products."}</strong>
+              <p>Try a different search term.</p>
               {categoryProducts.length === 0 && (
                 <button className="button button-primary" onClick={() => setModal({})}>
                   Add {singular}
-                </button>
-              )}
-              {(search || stockFilter !== "all") && categoryProducts.length > 0 && (
-                <button
-                  className="button button-light"
-                  onClick={() => { setSearch(""); setStockFilter("all"); }}
-                >
-                  Clear filters
                 </button>
               )}
             </div>
