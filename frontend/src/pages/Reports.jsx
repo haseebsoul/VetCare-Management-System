@@ -26,7 +26,7 @@ export default function Reports() {
           <div className="reports-metric-copy">
             <span className="reports-metric-label">Sales value</span>
             <strong>Rs. {salesTotal.toLocaleString()}</strong>
-            <small>All recorded sales</small>
+            <small>{sales.length ? "Based on records currently available" : "No sales records are loaded in this view"}</small>
           </div>
         </article>
 
