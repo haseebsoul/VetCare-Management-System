@@ -7,47 +7,61 @@ const { stdin, stdout } = require("process");
 
 const connectDB = require("../config/db");
 const User = require("../models/User");
+const Organization = require("../models/Organization");
 
 const rl = readline.createInterface({ input: stdin, output: stdout });
 
-const createAdmin = async () => {
+const createOwner = async () => {
+  let organization;
+
   try {
     await connectDB();
 
-    // Check whether an admin already exists
-    const existingAdmin = await User.findOne();
-
-    if (existingAdmin) {
-      console.log("An admin account already exists.");
+    const existingUsers = await User.countDocuments();
+    if (existingUsers > 0) {
+      console.log("An account already exists. Use the public shop registration page for a new business.");
       return;
     }
 
-    // Get admin details from terminal
-    const name = await rl.question("Admin name: ");
-    const email = await rl.question("Admin email: ");
-    const password = await rl.question("Admin password: ");
+    const shopName = await rl.question("Shop/business name: ");
+    const name = await rl.question("Owner name: ");
+    const email = (await rl.question("Owner email: ")).trim().toLowerCase();
+    const password = await rl.question("Owner password (minimum 8 characters): ");
 
-    if (!name.trim() || !email.trim() || password.length < 8) {
-      console.log("Enter a name, valid email and password of at least 8 characters.");
+    if (shopName.trim().length < 2 || name.trim().length < 2 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        password.length < 8 || Buffer.byteLength(password, "utf8") > 72) {
+      console.log("Enter a valid shop name, owner name, email and password.");
       return;
     }
 
-    // Hash password before saving
-    const hashedPassword = await bcrypt.hash(password, 12);
-
-    await User.create({
-      name: name.trim(),
-      email: email.toLowerCase().trim(),
-      password: hashedPassword
+    organization = await Organization.create({
+      name: shopName.trim(),
+      slug: `initial-shop-${require("crypto").randomBytes(3).toString("hex")}`,
+      plan: "free"
     });
 
-    console.log("Admin account created successfully.");
+    const user = await User.create({
+      name: name.trim(),
+      email,
+      password: await bcrypt.hash(password, 12),
+      organization: organization._id,
+      role: "owner"
+    });
+
+    organization.owner = user._id;
+    await organization.save();
+
+    console.log("Shop owner account created successfully.");
   } catch (error) {
-    console.error("Admin creation failed:", error.message);
+    if (organization?._id) {
+      await Organization.deleteOne({ _id: organization._id }).catch(() => {});
+    }
+    console.error("Owner creation failed:", error.message);
   } finally {
     rl.close();
     await mongoose.disconnect();
   }
 };
 
-createAdmin();
+createOwner();
