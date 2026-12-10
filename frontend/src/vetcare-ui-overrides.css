@@ -1,0 +1,597 @@
+/* VetCare application-wide visual system overrides.
+   Presentation only: no component state, handlers, routes, or data contracts are changed. */
+:root {
+  --vc-green: #246b4b;
+  --vc-green-deep: #194d37;
+  --vc-green-soft: #e8f1eb;
+  --vc-paper: #f7f5ef;
+  --vc-white: #fffefb;
+  --vc-stone: #e8e4da;
+  --vc-ink: #292e2b;
+  --vc-muted: #68716b;
+  --vc-line: #e4e3da;
+}
+body { background: var(--vc-paper); color: var(--vc-ink); }
+button, input, select, textarea { font-family: "Parkinsans", "Aptos", "Segoe UI", sans-serif; }
+a { text-underline-offset: 3px; }
+::selection { color: var(--vc-green-deep); background: #c9ddcf; }
+
+/* Authenticated workspace */
+.app-shell {
+  grid-template-columns: 258px minmax(0, 1fr);
+  background: var(--vc-paper);
+  color: var(--vc-ink);
+  font-family: "Parkinsans", "Aptos", "Segoe UI", sans-serif;
+}
+.app-sidebar {
+  width: 258px;
+  border-right: 1px solid rgba(255,255,255,.08);
+  background: #202b25;
+}
+.app-sidebar-brand { min-height: 57px; padding-bottom: 24px; }
+.app-brand-mark { border-color: rgba(185,209,192,.4); color: #b9d1c0; }
+.app-brand-name { font-size: 19px; letter-spacing: -.055em; }
+.app-brand-name > span { color: #a8c9b2; }
+.app-brand-name small { color: #aebbb1; font-size: 7px; letter-spacing: .17em; }
+.app-sidebar-group { margin-top: 21px; }
+.app-sidebar-group-label { color: #9eaaa1; font-size: 8px; letter-spacing: .16em; }
+.app-sidebar-link { min-height: 42px; border-radius: 7px; color: #c5cec7; font-size: 11px; }
+.app-sidebar-link:hover { background: rgba(255,255,255,.07); color: #fffefb; }
+.app-sidebar-link.is-active { background: #2e684c; color: #fffefb; box-shadow: inset 2px 0 #b9d1c0; }
+.app-sidebar-active-mark { width: 5px; height: 5px; }
+.app-sidebar-bottom { border-color: rgba(255,255,255,.12); }
+.app-account-avatar { border-color: rgba(185,209,192,.28); background: #304239; color: #c6ddcd; }
+.app-account-copy strong { color: #fffefb; }
+.app-account-copy small, .app-sidebar-footnote { color: #aebbb1; }
+.app-sidebar-logout { min-height: 39px; color: #c5cec7; }
+.app-sidebar-logout:hover { border-color: rgba(220,140,120,.22); background: rgba(220,140,120,.09); color: #f1c3b7; }
+
+.app-navbar {
+  min-height: 76px;
+  border-bottom-color: var(--vc-line);
+  padding-inline: clamp(22px, 3.4vw, 52px);
+  background: rgba(255,254,251,.92);
+  backdrop-filter: blur(16px);
+}
+.app-navbar-kicker { color: #78827a; font-size: 8px; letter-spacing: .17em; }
+.app-navbar-title h1 { color: var(--vc-ink); font-size: 21px; font-weight: 600; letter-spacing: -.05em; }
+.app-sidebar-toggle { border-color: var(--vc-line); background: var(--vc-white); }
+.app-sidebar-toggle:hover { border-color: #b9d1c0; background: var(--vc-green-soft); }
+.app-navbar-avatar { border-color: #d6e3d9; background: var(--vc-green-soft); color: var(--vc-green); }
+.app-navbar-account-copy strong { color: var(--vc-ink); }
+
+.app-shell .content.app-content { max-width: 1680px; padding: clamp(24px, 3.1vw, 46px); }
+.app-page-header { align-items: flex-end; margin-bottom: 28px; }
+.app-page-header h1 { color: var(--vc-ink); font-size: clamp(28px, 3vw, 39px); font-weight: 600; letter-spacing: -.065em; }
+.app-page-header p { color: var(--vc-muted); font-size: 12px; line-height: 1.7; }
+.app-breadcrumbs ol { color: #7b857e; }
+.app-breadcrumbs [aria-current="page"] { color: var(--vc-green); }
+
+.app-shell .button {
+  min-height: 41px;
+  border-radius: 7px;
+  padding-inline: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.app-shell .button-primary { border-color: var(--vc-green); background: var(--vc-green); color: #fffefb; box-shadow: 0 3px 8px rgba(36,107,75,.12); }
+.app-shell .button-primary:hover:not(:disabled) { border-color: var(--vc-green-deep); background: var(--vc-green-deep); box-shadow: 0 6px 14px rgba(36,107,75,.18); }
+.app-shell .button-light { border-color: #dcded6; background: var(--vc-white); color: #3e4942; }
+.app-shell .button-light:hover:not(:disabled) { border-color: #b9d1c0; background: var(--vc-green-soft); }
+.app-shell .button-danger { border-color: #9b493d; background: #9b493d; color: white; }
+.app-shell .button-danger:hover:not(:disabled) { background: #80382f; }
+.app-shell .text-button { color: var(--vc-green); }
+.app-shell .text-button:hover { color: var(--vc-green-deep); }
+
+.app-shell .panel, .app-shell .stat-card, .app-shell .mini-stat {
+  border: 1px solid var(--vc-line);
+  border-radius: 11px;
+  background: var(--vc-white);
+  box-shadow: 0 5px 18px rgba(35,47,39,.035);
+}
+.app-shell .panel { padding: 22px; }
+.app-shell .panel h2 { color: var(--vc-ink); font-size: 15px; }
+.app-shell .stat-card { padding: 19px; }
+.app-shell .stat-icon { border-color: #dce9df; background: var(--vc-green-soft); color: var(--vc-green); }
+.app-shell .stat-icon.blue, .app-shell .stat-icon.purple { border-color: #e1e7df; background: #f0f2eb; color: #536b58; }
+.app-shell .stat-icon.orange { border-color: #eee1ce; background: #f8f0e4; color: #916a35; }
+.app-shell .stat-label { color: #6f7972; font-size: 10px; }
+.app-shell .stat-value { color: var(--vc-ink); font-size: clamp(23px, 2vw, 30px); font-weight: 600; letter-spacing: -.06em; }
+.app-shell .stat-helper { color: #858d86; font-size: 9px; }
+.app-shell .mini-stat strong { color: var(--vc-ink); font-size: 22px; font-weight: 600; }
+
+.app-shell .table-wrap { border: 1px solid var(--vc-line); border-radius: 8px; background: var(--vc-white); }
+.app-shell table { min-width: 640px; }
+.app-shell th { border-bottom: 1px solid #e1e5dc; background: #f0f3ed; color: #69756d; font-size: 8px; letter-spacing: .11em; }
+.app-shell td { border-bottom-color: #eeeee8; color: #58635b; font-size: 10px; }
+.app-shell tbody tr:hover td { background: #fafbf8; }
+.app-shell td strong { color: #303a33; font-weight: 600; }
+.app-shell .badge { min-height: 23px; border-radius: 5px; font-size: 9px; }
+.app-shell .badge-success { border-color: #d7e8db; background: #edf5ef; color: #286044; }
+.app-shell .badge-warning { border-color: #eee2ce; background: #f8f1e5; color: #8b6738; }
+.app-shell .badge-danger { border-color: #f0dcd7; background: #fbefec; color: #934a3d; }
+.app-shell .search-box { min-height: 40px; border-color: #dedfd7; border-radius: 7px; background: var(--vc-white); }
+.app-shell .search-box:focus-within { border-color: #9dbda7; box-shadow: 0 0 0 3px rgba(36,107,75,.1); }
+.app-shell .form-grid input, .app-shell .form-grid select, .app-shell .login-form input {
+  min-height: 41px;
+  border-color: #dedfd7;
+  border-radius: 7px;
+  background: #fffefb;
+  color: var(--vc-ink);
+}
+.app-shell .form-grid input:focus, .app-shell .form-grid select:focus { border-color: #8fb29a; outline: 0; box-shadow: 0 0 0 3px rgba(36,107,75,.1); }
+.app-shell .modal { border: 1px solid var(--vc-line); border-radius: 12px; background: var(--vc-white); }
+.app-shell .modal-heading h2 { color: var(--vc-ink); font-size: 18px; }
+.app-shell .icon-button { background: #f0f2ed; color: #59645c; }
+.app-shell .info-strip { border: 1px solid #dce9df; background: #f1f6f1; color: #435a49; }
+.app-shell .total-preview strong { color: var(--vc-green); }
+.app-shell .empty-state { color: #7b857e; }
+.app-footer { border-top-color: var(--vc-line); color: #818a82; }
+.app-footer > span { color: var(--vc-green); }
+
+.dashboard-page .dashboard-stats .stat-card { border-color: var(--vc-line); border-radius: 11px; box-shadow: 0 5px 18px rgba(35,47,39,.035); }
+.dashboard-page .dashboard-stats .stat-card:hover { border-color: #cbd9cd; box-shadow: 0 10px 24px rgba(35,47,39,.07); }
+.dashboard-page .dashboard-panel { border-color: var(--vc-line); border-radius: 11px; box-shadow: 0 5px 18px rgba(35,47,39,.035); }
+.dashboard-page .dashboard-panel-heading h2 { color: var(--vc-ink); }
+.dashboard-section-label { color: var(--vc-green); }
+.dashboard-panel-link { color: var(--vc-green); }
+.dashboard-panel-link:hover { color: var(--vc-green-deep); }
+.dashboard-page .dashboard-sales-table th { background: #f0f3ed; }
+.dashboard-page .dashboard-sales-table tbody tr:hover td { background: #fafbf8; }
+.dashboard-empty-mark { border-color: #dce9df; background: var(--vc-green-soft); color: var(--vc-green); }
+
+/* Login surface keeps its existing form and authentication behavior intact. */
+.auth-login-page { background: var(--vc-paper); }
+.auth-story { background: #202b25; }
+.auth-story-copy h2 em { color: #b9d1c0; }
+.auth-eyebrow > span, .auth-story-footer i { background: #b9d1c0; }
+.auth-panel { background: var(--vc-paper); }
+.auth-card { border-color: var(--vc-line); border-radius: 12px; box-shadow: 0 18px 50px rgba(35,47,39,.055); }
+.auth-card-heading h1 > span { color: var(--vc-green); }
+.auth-field input:focus { border-color: #9dbda7; box-shadow: 0 0 0 3px rgba(36,107,75,.1); }
+.auth-submit { border-radius: 7px; background: var(--vc-green); }
+.auth-submit:hover:not(:disabled) { background: var(--vc-green-deep); }
+.auth-security-icon { border-color: #dce9df; background: var(--vc-green-soft); color: var(--vc-green); }
+.auth-card-footer a:hover { color: var(--vc-green); }
+
+/* Public landing page details */
+.welcome-page { background: var(--vc-paper); }
+.hero-primary-cta, .final-cta-button { border-radius: 6px; background: var(--vc-green); }
+.hero-primary-cta:hover, .final-cta-button:hover { background: var(--vc-green-deep); }
+.hero-copy h1 em, .inventory-intro h2 em { color: #b9d1c0; }
+.hero-eyebrow-line, .hero-assurance span, .hero-bottomline > i { background: #b9d1c0; }
+.platform-capability-rule { background: #deded5; }
+.inventory-showcase { background: #202b25; }
+.insights-showcase { background: #f0efe8; }
+.insights-dashboard { border-color: #dfe2d9; border-radius: 8px; background: #fffefb; }
+.final-cta-section { background: #e8e7de; }
+@media (max-width: 980px) {
+  .app-shell { display: block; grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 680px) {
+  .app-shell .content.app-content { padding: 21px 16px; }
+  .app-shell .panel { padding: 16px; }
+  .app-navbar { background: rgba(255,254,251,.96); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *, .app-shell *::before, .app-shell *::after,
+  .welcome-page *, .welcome-page *::before, .welcome-page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* Page-specific finishing details shared by all management routes. */
+.app-shell .supplier-card {
+  min-width: 0;
+  padding: 21px;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.app-shell .supplier-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd9cd;
+  box-shadow: 0 12px 26px rgba(35,47,39,.07);
+}
+.app-shell .supplier-card h3 { color: var(--vc-ink); font-size: 15px; letter-spacing: -.035em; }
+.app-shell .supplier-card p { color: var(--vc-muted); font-size: 10px; line-height: 1.6; }
+.app-shell .supplier-avatar { border: 1px solid #dce9df; background: var(--vc-green-soft); color: var(--vc-green); }
+.app-shell .supplier-detail { color: #647068; font-size: 10px; overflow-wrap: anywhere; }
+.app-shell .stats-grid-compact { gap: 13px; margin: 0 0 19px; }
+.app-shell .mini-stat { min-height: 92px; padding: 17px 19px; }
+.app-shell .mini-stat span { color: #758078; font-size: 9px; }
+.app-shell .mini-stat strong { margin-top: 8px; font-size: 22px; letter-spacing: -.045em; }
+.app-shell .panel-heading { align-items: flex-end; margin-bottom: 15px; }
+.app-shell .panel-heading h2 { margin-bottom: 4px; }
+.app-shell .panel-heading p { color: #7b857e; font-size: 10px; }
+.app-shell .form-grid { gap: 16px; }
+.app-shell .form-grid label { color: #566159; font-size: 10px; font-weight: 600; }
+.app-shell .form-grid input, .app-shell .form-grid select { min-height: 43px; padding-inline: 11px; font-size: 11px; }
+.app-shell .form-grid input::placeholder { color: #9aa29b; }
+.app-shell .form-actions { gap: 9px; padding-top: 5px; }
+.app-shell .info-strip { border-radius: 7px; font-size: 10px; line-height: 1.65; }
+.app-shell .total-preview { align-items: center; color: #667168; font-size: 11px; }
+.app-shell .total-preview strong { font-size: 18px; letter-spacing: -.04em; }
+.app-shell .error-text { border-left: 3px solid #a44c40; border-radius: 4px; padding: 10px 12px; background: #fbefec; color: #934a3d; }
+.app-shell .muted { color: #7b857e; }
+.app-shell .empty-state { padding: 40px 16px; font-size: 11px; line-height: 1.65; }
+.app-shell .danger-text { color: #934a3d; }
+.app-shell .danger-text:hover { color: #71362f; }
+.app-shell .button:focus-visible, .app-shell a:focus-visible,
+.app-shell input:focus-visible, .app-shell select:focus-visible,
+.app-shell textarea:focus-visible { outline: 3px solid #8cbf9f; outline-offset: 3px; }
+.app-shell .modal-backdrop { background: rgba(24,35,28,.58); backdrop-filter: blur(5px); }
+.app-shell .modal { max-height: min(88vh, 760px); padding: 24px; box-shadow: 0 24px 70px rgba(25,39,30,.2); }
+.app-shell .modal-heading { padding-bottom: 15px; border-bottom: 1px solid var(--vc-line); }
+.app-shell .modal-heading h2 { font-weight: 600; letter-spacing: -.04em; }
+.app-shell .icon-button { width: 34px; height: 34px; border: 1px solid #e3e6df; border-radius: 7px; }
+.app-shell .app-modal { overflow: auto; }
+.app-shell .table-wrap { overscroll-behavior-x: contain; }
+.app-shell table { border-spacing: 0; }
+.app-shell th { padding: 13px 14px; white-space: nowrap; }
+.app-shell td { padding: 14px; line-height: 1.5; vertical-align: middle; }
+.app-shell .table-sub { line-height: 1.45; }
+.app-shell .app-footer { font-size: 9px; }
+.app-shell .app-sidebar-link:focus-visible { outline-color: #b9d1c0; }
+.app-shell .dashboard-loading .dashboard-skeleton-stat,
+.app-shell .dashboard-loading .dashboard-skeleton-panels span { border-color: #e4e7df; background: linear-gradient(100deg,#eff1eb 20%,#fffefb 42%,#eff1eb 64%); background-size: 220% 100%; }
+.app-shell .dashboard-error { border-color: #ecd8d1; background: #fbf0ed; }
+.app-shell .dashboard-error-mark { background: #934a3d; }
+.app-shell .dashboard-error strong { color: #713b33; }
+.app-shell .dashboard-error p { color: #81544c; }
+.app-shell .dashboard-alert-indicator { background: #b58b50; box-shadow: 0 0 0 4px #f8f1e5; }
+.app-shell .dashboard-page .dashboard-quantity-badge { border-color: #eee2ce; background: #f8f1e5; color: #8b6738; }
+
+@media (max-width: 980px) {
+  .app-shell .content.app-content { padding: 25px 22px; }
+  .app-shell .app-sidebar-backdrop {
+    position: fixed;
+    z-index: 40;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: rgba(22,31,25,.46);
+    backdrop-filter: blur(2px);
+  }
+}
+@media (max-width: 680px) {
+  .app-shell .content.app-content { padding: 21px 16px; }
+  .app-shell .app-page-header { gap: 14px; }
+  .app-shell .app-page-heading-action { width: 100%; }
+  .app-shell .app-page-heading-action > .button { flex: 1 1 auto; }
+  .app-shell .panel { padding: 16px; }
+  .app-shell .supplier-grid { grid-template-columns: minmax(0,1fr); }
+  .app-shell .stats-grid-compact { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .app-shell .mini-stat { min-height: 82px; padding: 14px; }
+  .app-shell .mini-stat strong { font-size: 19px; }
+  .app-shell .modal { padding: 19px; }
+  .app-shell .form-grid { grid-template-columns: minmax(0,1fr); }
+  .app-shell .form-grid .full, .app-shell .form-actions.full { grid-column: auto; }
+  .app-shell .form-actions { flex-wrap: wrap; }
+  .app-shell .form-actions .button { flex: 1 1 120px; }
+}
+@media (max-width: 380px) {
+  .app-shell .stats-grid-compact { grid-template-columns: minmax(0,1fr); }
+  .app-shell .app-navbar-title h1 { font-size: 16px; }
+  .app-shell .content.app-content { padding-right: 13px; padding-left: 13px; }
+}
+
+/* Phase 3F — final authenticated workspace consistency pass.
+   Shared visual rules only: page data, handlers, state and calculations are untouched. */
+:root {
+  --vc-card-radius: 12px;
+  --vc-control-radius: 7px;
+  --vc-panel-shadow: 0 6px 20px rgba(35,47,39,.035);
+  --vc-panel-shadow-hover: 0 11px 25px rgba(35,47,39,.065);
+  --vc-row-hover: #f7f9f5;
+}
+
+/* One clear type scale and header rhythm across every management page. */
+.app-shell .app-page-header {
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 23px;
+}
+.app-shell .app-page-header h1,
+.app-shell .dashboard-page .app-page-header h1,
+.app-shell .reports-page .app-page-header h1 {
+  color: var(--vc-ink);
+  font-size: clamp(27px, 2.8vw, 36px);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+.app-shell .app-page-header p {
+  max-width: 720px;
+  margin-top: 8px;
+  color: #737e76;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.app-shell .app-page-heading-action { gap: 8px; }
+.app-shell .app-page-heading-action .button { white-space: nowrap; }
+
+/* Shared card treatment for all metric groups and management panels. */
+.app-shell .products-metric,
+.app-shell .operations-metric,
+.app-shell .commerce-metric,
+.app-shell .reports-metric {
+  min-width: 0;
+  border: 1px solid var(--vc-line);
+  border-radius: var(--vc-card-radius);
+  background: var(--vc-white);
+  box-shadow: var(--vc-panel-shadow);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.app-shell .products-metric:hover,
+.app-shell .operations-metric:hover,
+.app-shell .commerce-metric:hover,
+.app-shell .reports-metric:hover {
+  border-color: #cbd9cd;
+  box-shadow: var(--vc-panel-shadow-hover);
+}
+.app-shell .products-catalogue,
+.app-shell .operations-panel,
+.app-shell .commerce-panel,
+.app-shell .reports-panel,
+.app-shell .dashboard-page .dashboard-panel {
+  min-width: 0;
+  border: 1px solid var(--vc-line);
+  border-radius: var(--vc-card-radius);
+  background: var(--vc-white);
+  box-shadow: var(--vc-panel-shadow);
+}
+.app-shell .products-toolbar,
+.app-shell .operations-panel-head,
+.app-shell .commerce-panel-heading,
+.app-shell .reports-panel-heading {
+  gap: 14px;
+  border-bottom-color: #e9eae3;
+}
+.app-shell .products-toolbar-copy strong,
+.app-shell .operations-panel-head strong,
+.app-shell .commerce-panel-heading h2,
+.app-shell .reports-panel-heading h2,
+.app-shell .dashboard-panel-heading h2 {
+  color: var(--vc-ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.app-shell .products-toolbar-copy span,
+.app-shell .operations-panel-head span,
+.app-shell .commerce-panel-heading p,
+.app-shell .reports-panel-heading p,
+.app-shell .dashboard-panel-heading p {
+  color: #7b857e;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Tables share the same row rhythm and remain horizontally scrollable on narrow screens. */
+.app-shell .table-wrap {
+  max-width: 100%;
+  border-color: var(--vc-line);
+  border-radius: 8px;
+  scrollbar-color: #c7d1c8 #f2f3ee;
+  scrollbar-width: thin;
+}
+.app-shell .table-wrap::-webkit-scrollbar { height: 7px; }
+.app-shell .table-wrap::-webkit-scrollbar-track { background: #f2f3ee; }
+.app-shell .table-wrap::-webkit-scrollbar-thumb { border: 1px solid #f2f3ee; border-radius: 99px; background: #c7d1c8; }
+.app-shell table { border-collapse: separate; border-spacing: 0; }
+.app-shell th {
+  height: 40px;
+  padding: 11px 13px;
+  background: #f1f3ed;
+  color: #707a72;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.app-shell td {
+  height: 51px;
+  padding: 12px 13px;
+  border-bottom: 1px solid #eeefe9;
+  color: #59655d;
+  font-size: 10px;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+.app-shell tbody tr:last-child td { border-bottom: 0; }
+.app-shell tbody tr:hover td { background: var(--vc-row-hover); }
+.app-shell td strong { color: #303a33; }
+.app-shell .products-table .product-name-cell,
+.app-shell .operations-primary-cell { min-width: 150px; }
+
+/* Consistent action, filter, and input states. */
+.app-shell .button,
+.app-shell .products-filter,
+.app-shell .text-button,
+.app-shell .app-sidebar-link,
+.app-shell .app-sidebar-logout {
+  -webkit-tap-highlight-color: transparent;
+}
+.app-shell .button:focus-visible,
+.app-shell .products-filter:focus-visible,
+.app-shell .text-button:focus-visible,
+.app-shell a:focus-visible,
+.app-shell input:focus-visible,
+.app-shell select:focus-visible,
+.app-shell textarea:focus-visible {
+  outline: 3px solid rgba(76,141,103,.58);
+  outline-offset: 2px;
+}
+.app-shell input:not([type="checkbox"]):not([type="radio"]),
+.app-shell select,
+.app-shell textarea {
+  min-width: 0;
+  border-radius: var(--vc-control-radius);
+  color: var(--vc-ink);
+}
+.app-shell input::placeholder,
+.app-shell textarea::placeholder { color: #9aa39b; }
+.app-shell input:disabled,
+.app-shell select:disabled,
+.app-shell textarea:disabled { cursor: not-allowed; opacity: .68; }
+.app-shell .products-filter { border-radius: 6px; }
+.app-shell .products-filter[aria-pressed="true"] {
+  border-color: #d5e4d8;
+  background: #eaf2ec;
+  color: #205b3e;
+}
+
+/* Make modal forms feel like the same application as the underlying pages. */
+.app-shell .modal {
+  width: min(100% - 28px, 620px);
+  border: 1px solid #e1e4dc;
+  border-radius: 13px;
+  background: var(--vc-white);
+}
+.app-shell .modal-heading {
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e9eae3;
+}
+.app-shell .modal-heading h2 {
+  color: var(--vc-ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.app-shell .form-grid label {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  color: #59655d;
+  font-size: 10px;
+  font-weight: 600;
+}
+.app-shell .form-grid input,
+.app-shell .form-grid select,
+.app-shell .form-grid textarea {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #dfe2da;
+  border-radius: 7px;
+  padding: 9px 11px;
+  background: #fffefb;
+  font-size: 11px;
+}
+.app-shell .form-grid textarea { min-height: 92px; resize: vertical; }
+.app-shell .form-grid input:focus,
+.app-shell .form-grid select:focus,
+.app-shell .form-grid textarea:focus {
+  border-color: #91b39a;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(36,107,75,.09);
+}
+.app-shell .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-top: 7px;
+}
+
+/* Empty and feedback states use a consistent content width and readable line length. */
+.app-shell .products-empty,
+.app-shell .operations-empty,
+.app-shell .commerce-empty {
+  min-width: 0;
+  padding: 42px 20px;
+}
+.app-shell .products-empty p,
+.app-shell .operations-empty p,
+.app-shell .commerce-empty p {
+  max-width: 430px;
+  color: #778179;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.app-shell .operations-feedback,
+.app-shell .commerce-feedback {
+  border-radius: 7px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Tablet and mobile: preserve readable cards and prevent accidental page-wide overflow. */
+@media (max-width: 980px) {
+  .app-shell .app-page-header h1,
+  .app-shell .dashboard-page .app-page-header h1,
+  .app-shell .reports-page .app-page-header h1 {
+    font-size: clamp(26px, 4vw, 33px);
+  }
+}
+@media (max-width: 760px) {
+  .app-shell .app-page-header { gap: 12px; margin-bottom: 18px; }
+  .app-shell .app-page-heading-action { width: 100%; }
+  .app-shell .app-page-heading-action .button { flex: 1 1 auto; }
+  .app-shell .products-overview,
+  .app-shell .operations-metrics,
+  .app-shell .commerce-metrics,
+  .app-shell .reports-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .app-shell .products-metric,
+  .app-shell .operations-metric,
+  .app-shell .commerce-metric,
+  .app-shell .reports-metric {
+    min-height: 92px;
+    padding: 13px;
+  }
+  .app-shell .products-metric-copy strong,
+  .app-shell .operations-metric-copy strong,
+  .app-shell .commerce-metric strong,
+  .app-shell .reports-metric-copy strong { font-size: 19px; }
+  .app-shell .products-toolbar { padding: 15px; }
+  .app-shell .products-filters { gap: 5px; padding: 10px 13px; }
+  .app-shell .operations-panel-head,
+  .app-shell .commerce-panel-heading,
+  .app-shell .reports-panel-heading { padding: 16px; }
+  .app-shell .products-empty,
+  .app-shell .operations-empty,
+  .app-shell .commerce-empty { padding: 34px 15px; }
+}
+@media (max-width: 440px) {
+  .app-shell .products-overview,
+  .app-shell .operations-metrics,
+  .app-shell .commerce-metrics,
+  .app-shell .reports-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .products-metric,
+  .app-shell .operations-metric,
+  .app-shell .commerce-metric,
+  .app-shell .reports-metric {
+    min-height: 78px;
+    align-items: center;
+    flex-direction: row;
+  }
+  .app-shell .products-metric-icon,
+  .app-shell .operations-metric-icon,
+  .app-shell .commerce-metric-icon,
+  .app-shell .reports-metric-icon {
+    flex: 0 0 33px;
+    width: 33px;
+    height: 33px;
+  }
+  .app-shell .app-navbar-title h1 { max-width: 44vw; }
+  .app-shell .form-actions { flex-direction: column-reverse; }
+  .app-shell .form-actions .button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .products-metric,
+  .app-shell .operations-metric,
+  .app-shell .commerce-metric,
+  .app-shell .reports-metric {
+    transition: none;
+  }
+}
+

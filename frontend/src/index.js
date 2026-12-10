@@ -4,7 +4,8 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import "./index.css";
 import "./App.css";
- import "./design-system.css";
+import "./design-system.css";
+import "./vetcare-ui-overrides.css";
 
 const root = ReactDOM.createRoot(
   document.getElementById("root")

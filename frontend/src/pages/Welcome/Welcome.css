@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Parkinsans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap');
 
 .welcome-page {
   --gutter: clamp(24px, 6.25vw, 92px);
@@ -7,7 +7,7 @@
   overflow: clip;
   background: var(--surface-canvas);
   color: var(--text-primary);
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: "Parkinsans", Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }

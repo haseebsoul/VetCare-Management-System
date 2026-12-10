@@ -92,3 +92,73 @@ button, input, select, textarea { accent-color: var(--action-primary); }
 
 /* Shared accessibility baseline for focus and browser controls. */
 :focus-visible { outline-color: var(--focus-ring); }
+
+
+/* VetCare green identity — aliases keep existing component contracts intact. */
+:root {
+  --cobalt-50: #e8f1eb;
+  --cobalt-50-rgb: 232, 241, 235;
+  --cobalt-100: #c9ddcf;
+  --cobalt-100-rgb: 201, 221, 207;
+  --cobalt-200: #9fc2aa;
+  --cobalt-200-rgb: 159, 194, 170;
+  --cobalt-300: #246b4b;
+  --cobalt-300-rgb: 36, 107, 75;
+  --cobalt-400: #194d37;
+  --cobalt-400-rgb: 25, 77, 55;
+
+  --aqua-50: #eef4ef;
+  --aqua-50-rgb: 238, 244, 239;
+  --aqua-100: #d7e5da;
+  --aqua-100-rgb: 215, 229, 218;
+  --aqua-200: #b9d1c0;
+  --aqua-200-rgb: 185, 209, 192;
+  --aqua-300: #8cbf9f;
+  --aqua-300-rgb: 140, 191, 159;
+  --aqua-400: #4c8d67;
+  --aqua-400-rgb: 76, 141, 103;
+  --aqua-500: #286044;
+  --aqua-500-rgb: 40, 96, 68;
+
+  --surface-canvas: #f7f5ef;
+  --surface-raised: #fffefb;
+  --surface-muted: #e8e4da;
+  --action-primary: #246b4b;
+  --action-primary-hover: #194d37;
+  --action-secondary: #8cbf9f;
+  --action-secondary-hover: #4c8d67;
+  --focus-ring: #246b4b;
+  --status-success: #286044;
+  --status-info: #246b4b;
+  font-family: "Parkinsans", "Aptos", "Segoe UI", sans-serif;
+}
+
+body {
+  color: var(--text-primary);
+  background-color: var(--surface-canvas);
+  background-image:
+    radial-gradient(ellipse at 12% 4%, rgba(36, 107, 75, .035), transparent 38%),
+    radial-gradient(ellipse at 88% 18%, rgba(128, 99, 75, .035), transparent 34%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, h5, h6,
+button, input, select, textarea {
+  font-family: "Parkinsans", "Aptos", "Segoe UI", sans-serif;
+}
+
+button, input, select, textarea { accent-color: var(--action-primary); }
+::selection { color: #194d37; background: #c9ddcf; }
+:focus-visible { outline-color: var(--focus-ring); }
+
+.button, .auth-submit, .hero-primary-cta {
+  border-radius: 7px;
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.button-primary, .auth-submit, .hero-primary-cta {
+  background: var(--action-primary);
+  color: #fffefb;
+}
+.button-primary:hover, .auth-submit:hover:not(:disabled), .hero-primary-cta:hover {
+  background: var(--action-primary-hover);
+}
