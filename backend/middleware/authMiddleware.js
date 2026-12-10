@@ -1,45 +1,48 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+const Organization = require("../models/Organization");
 
-// Protect routes using JWT
+// Verify the JWT, then resolve the user's current organization from MongoDB.
+// Never trust a client-supplied organization ID for data access.
 const protect = async (req, res, next) => {
   try {
-    let token;
-
-    // Read token from Authorization header
-    if (
-      req.headers.authorization &&
-      req.headers.authorization.startsWith("Bearer ")
-    ) {
-      token = req.headers.authorization.split(" ")[1];
-    }
+    const authorization = req.headers.authorization || "";
+    const token = authorization.startsWith("Bearer ")
+      ? authorization.slice(7)
+      : null;
 
     if (!token) {
-      return res.status(401).json({
-        message: "Not authorized. No token provided."
-      });
+      return res.status(401).json({ message: "Not authorized. No token provided." });
     }
 
-    // Verify token using secret key
+    if (!process.env.JWT_SECRET) {
+      return res.status(500).json({ message: "Authentication is not configured." });
+    }
+
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const user = await User.findById(decoded.id).select("+password");
 
-    // Find the admin stored in the token
-    const user = await User.findById(decoded.id).select("-password");
-
-    if (!user) {
-      return res.status(401).json({
-        message: "User no longer exists."
-      });
+    if (!user || !user.isActive || !user.organization) {
+      return res.status(401).json({ message: "This account is not active or is not assigned to a shop." });
     }
 
-    // Attach logged-in user to request
-    req.user = user;
+    const organization = await Organization.findOne({
+      _id: user.organization,
+      status: "active"
+    }).select("_id name slug status plan timezone");
 
-    next();
+    if (!organization) {
+      return res.status(403).json({ message: "This shop workspace is unavailable. Contact support." });
+    }
+
+    user.password = undefined;
+    req.user = user;
+    req.organization = organization;
+    req.organizationId = organization._id;
+
+    return next();
   } catch (error) {
-    return res.status(401).json({
-      message: "Invalid or expired token."
-    });
+    return res.status(401).json({ message: "Invalid or expired token." });
   }
 };
 
