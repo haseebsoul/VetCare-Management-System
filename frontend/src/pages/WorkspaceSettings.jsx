@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import PageHeader from "../components/PageHeader";
 import { useVetCare } from "../context/VetCareContext";
 import {
@@ -32,7 +32,7 @@ export default function WorkspaceSettings() {
     confirmPassword: ""
   });
 
-  async function loadSettings() {
+  const loadSettings = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -48,11 +48,11 @@ export default function WorkspaceSettings() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [isOwner]);
 
   useEffect(() => {
     loadSettings();
-  }, [isOwner]);
+  }, [loadSettings]);
 
   async function saveShop(event) {
     event.preventDefault();
