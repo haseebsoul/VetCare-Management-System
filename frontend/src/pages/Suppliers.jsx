@@ -5,7 +5,7 @@ import SupplierForm from "../components/SupplierForm";
 import "./Commercial.css";
 
 export default function Suppliers() {
-  const { suppliers, saveSupplier } = useVetCare();
+  const { suppliers, saveSupplier, canManage } = useVetCare();
   const [modal, setModal] = useState(null);
 
   const emailContacts = suppliers.filter(supplier => supplier.email).length;
@@ -120,7 +120,7 @@ export default function Suppliers() {
         )}
       </section>
 
-      {modal && (
+      {modal && canManage && (
         <SupplierForm
           initial={modal.id ? modal : null}
           onClose={() => setModal(null)}
