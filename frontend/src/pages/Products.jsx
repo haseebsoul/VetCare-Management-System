@@ -184,11 +184,13 @@ export default function Products({ category }) {
                     </td>
                     <td>
                       <div className="products-actions">
-                        <button className="text-button" onClick={() => setModal(product)}>
+                        <button className="text-button" type="button" aria-label={`Edit ${product.name} details`} onClick={() => setModal(product)}>
                           Edit
                         </button>
                         <button
                           className="text-button danger-text"
+                          type="button"
+                          aria-label={`Delete ${product.name}`}
                           onClick={() => handleDelete(product)}
                         >
                           Delete
