@@ -25,20 +25,27 @@ An owner creates employee accounts from **Shop & team settings** and shares the 
 
 ### Migrate the existing VetCare shop
 
-Do this **once**, before starting the updated backend against the existing Atlas database:
+Do this **once**, before starting the updated backend against the existing Atlas database. The migration is not automatic.
 
 1. Stop the old frontend/backend servers.
-2. Take and verify a fresh Atlas backup or snapshot.
-3. In PowerShell, run:
+2. First run the read-only preview. It connects to Atlas and counts unassigned records but does not write or change indexes:
 
 ```powershell
 cd C:\Users\Hp\Desktop\Task\vetcare\backend
+npm run migrate:tenants:dry-run
+```
+
+3. Review the preview carefully. It should identify the existing administrator as the owner candidate and show the number of unassigned users, products, suppliers, stock batches, stock transactions and sales. Stop if the owner or counts are unexpected.
+4. Take and verify a fresh Atlas backup or snapshot.
+5. Only after reviewing the preview and verifying the backup, run the actual migration:
+
+```powershell
 npm run migrate:tenants
 ```
 
-The migration creates the default organization **VetCare Main Shop**, assigns the existing administrator as its Owner, and assigns the existing products, suppliers, batches, stock transactions and sales to that same organization. The administrator's email and password remain unchanged. It is designed to skip records that already have an organization.
+The migration creates or reuses **VetCare Main Shop**, assigns the existing administrator as its Owner, and assigns unassigned products, suppliers, batches, stock transactions and sales to that workspace. The administrator's email and password remain unchanged. On a retry, it prefers the owner already recorded on the migration workspace instead of selecting another employee.
 
-Do not start the updated backend until the migration completes successfully. Do not manually delete existing collections. If migration stops with an error, stop and inspect the backup and migration output before retrying.
+The preview is read-only; the actual migration changes users, organization ownership, legacy records and the sale-number index. Do not start the updated backend until the migration completes successfully. Do not manually delete existing collections. If the preview or migration output is unexpected, stop and inspect the database backup before proceeding.
 
 ### Start locally
 
