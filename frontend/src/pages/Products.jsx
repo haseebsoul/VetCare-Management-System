@@ -73,11 +73,11 @@ export default function Products({ category }) {
               ? "Manage feed products, pack units and available quantities."
               : "A clear view of every item in your veterinary shop catalogue."
         }
-        action={
+        action={canManage ? (
           <button className="button button-primary" onClick={() => setModal({})}>
             <span aria-hidden="true">＋</span> Add {singular}
           </button>
-        }
+        ) : null}
       />
 
       <section className="products-overview" aria-label="Catalogue overview">
@@ -164,7 +164,7 @@ export default function Products({ category }) {
                         <strong>{stock}</strong>
                       </span>
                     </td>
-                    <td>
+                    {canManage && <td>
                       <div className="products-actions">
                         <button
                           className="text-button"
@@ -183,7 +183,7 @@ export default function Products({ category }) {
                           Delete
                         </button>
                       </div>
-                    </td>
+                    </td>}
                   </tr>
                 );
               })}
@@ -195,7 +195,7 @@ export default function Products({ category }) {
               <span className="products-empty-mark" aria-hidden="true">⌕</span>
               <strong>{categoryProducts.length === 0 ? "No products found." : "No matching products."}</strong>
               <p>Try a different search term.</p>
-              {categoryProducts.length === 0 && (
+              {categoryProducts.length === 0 && canManage && (
                 <button className="button button-primary" onClick={() => setModal({})}>
                   Add {singular}
                 </button>
