@@ -45,14 +45,20 @@ Set the required values in both environment files. Never commit real database cr
 
 ### Existing single-shop data
 
-Back up MongoDB Atlas, then run the one-time migration before starting the new backend:
+Before changing the existing Atlas database, run the migration preview:
 
 ```powershell
 cd backend
+npm run migrate:tenants:dry-run
+```
+
+Review the owner candidate and unassigned-record counts. Then take and verify a fresh MongoDB Atlas backup. Only after those checks, run the one-time migration:
+
+```powershell
 npm run migrate:tenants
 ```
 
-The migration assigns the existing admin and the existing shop's products, suppliers, batches, transactions and sales to **VetCare Main Shop**. The existing admin's email and password are preserved.
+The migration assigns the existing admin and the existing shop's products, suppliers, batches, transactions and sales to **VetCare Main Shop**. The existing admin's email and password are preserved. Never run the actual migration before reviewing the preview and verifying a restorable backup.
 
 ### Start the app
 
