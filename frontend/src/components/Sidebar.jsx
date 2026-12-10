@@ -94,7 +94,7 @@ export default function Sidebar({ account, isOpen, onNavigate, onLogout }) {
       <div className="app-sidebar-bottom">
         <div className="app-sidebar-account">
           <span className="app-account-avatar"><AccountGlyph /></span>
-          <span className="app-account-copy"><strong>{accountName}</strong>{account?.name && account?.email && <small>{account.email}</small>{account?.role && <small className="app-account-role">{account.role}</small>}}</span>
+          <span className="app-account-copy"><strong>{accountName}</strong>{account?.email && <small>{account.email}</small>}{account?.role && <small className="app-account-role">{account.role}</small>}</span>
         </div>
         <button className="app-sidebar-logout" type="button" onClick={onLogout}>
           <SidebarIcon name="logout" />
