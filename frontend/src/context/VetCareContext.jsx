@@ -7,14 +7,18 @@ import {
 } from "react";
 
 import {
+  getProfile,
   getProducts,
   getSuppliers,
+  getSales,
+  getStockHistory,
   createProduct,
   updateProduct,
   deleteProduct as deleteProductAPI,
   createSupplier,
   updateSupplier,
-  receiveStock as receiveStockAPI
+  receiveStock as receiveStockAPI,
+  createSale
 } from "../services/api";
 
 const VetCareContext = createContext(null);
@@ -24,21 +28,31 @@ export function VetCareProvider({ children }) {
   const [suppliers, setSuppliers] = useState([]);
   const [sales, setSales] = useState([]);
   const [transactions, setTransactions] = useState([]);
+  const [organization, setOrganization] = useState(null);
+  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Load real records from MongoDB through the backend
+  // Every endpoint applies the organization from the authenticated JWT.
   async function loadData() {
     setLoading(true);
     setError("");
 
     try {
-      const [productData, supplierData] = await Promise.all([
-        getProducts(),
-        getSuppliers()
-      ]);
+      const [profileData, productData, supplierData, salesData, historyData] =
+        await Promise.all([
+          getProfile(),
+          getProducts(),
+          getSuppliers(),
+          getSales(),
+          getStockHistory()
+        ]);
 
-      // Convert MongoDB IDs into the id property used by the UI
+      setUser(profileData.user);
+      setOrganization(profileData.organization);
+      localStorage.setItem("vetcareUser", JSON.stringify(profileData.user));
+      localStorage.setItem("vetcareOrganization", JSON.stringify(profileData.organization));
+
       setProducts(productData.map(product => ({
         ...product,
         id: product._id || product.id,
@@ -53,6 +67,9 @@ export function VetCareProvider({ children }) {
         ...supplier,
         id: supplier._id || supplier.id
       })));
+
+      setSales(salesData);
+      setTransactions(historyData);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -64,23 +81,20 @@ export function VetCareProvider({ children }) {
     loadData();
   }, []);
 
-  // Calculate total available stock
   const totalStock = useMemo(
     () => products.reduce(
-      (total, product) =>
-        total + (product.batches || []).reduce(
-          (sum, batch) => sum + Number(batch.quantity || 0),
-          0
-        ),
+      (total, product) => total + (product.batches || []).reduce(
+        (sum, batch) => sum + Number(batch.quantity || 0),
+        0
+      ),
       0
     ),
     [products]
   );
 
-  // Create or update a product in MongoDB
+  // Keep the existing product CRUD request flow.
   async function saveProduct(product) {
     const productId = product.id || product._id;
-
     const productData = {
       name: product.name,
       category: product.category,
@@ -93,25 +107,19 @@ export function VetCareProvider({ children }) {
       minStockLevel: Number(product.minStockLevel)
     };
 
-    if (productId) {
-      await updateProduct(productId, productData);
-    } else {
-      await createProduct(productData);
-    }
+    if (productId) await updateProduct(productId, productData);
+    else await createProduct(productData);
 
     await loadData();
   }
 
-  // Delete a product from MongoDB
   async function deleteProduct(id) {
     await deleteProductAPI(id);
     await loadData();
   }
 
-  // Create or update a supplier in MongoDB
   async function saveSupplier(supplier) {
     const supplierId = supplier.id || supplier._id;
-
     const supplierData = {
       name: supplier.name,
       phone: supplier.phone,
@@ -120,16 +128,12 @@ export function VetCareProvider({ children }) {
       notes: supplier.notes
     };
 
-    if (supplierId) {
-      await updateSupplier(supplierId, supplierData);
-    } else {
-      await createSupplier(supplierData);
-    }
+    if (supplierId) await updateSupplier(supplierId, supplierData);
+    else await createSupplier(supplierData);
 
     await loadData();
   }
 
-  // Receive stock and save it in MongoDB
   async function addStock(stock) {
     await receiveStockAPI({
       productId: stock.productId,
@@ -144,6 +148,20 @@ export function VetCareProvider({ children }) {
     return true;
   }
 
+  async function recordSale(sale) {
+    await createSale({
+      productId: sale.productId,
+      quantity: Number(sale.quantity),
+      paymentMethod: sale.paymentMethod
+    });
+
+    await loadData();
+    return true;
+  }
+
+  const role = user?.role || "staff";
+  const canManage = role === "owner" || role === "manager";
+
   return (
     <VetCareContext.Provider
       value={{
@@ -152,13 +170,19 @@ export function VetCareProvider({ children }) {
         sales,
         transactions,
         totalStock,
+        organization,
+        user,
+        role,
+        canManage,
+        isOwner: role === "owner",
         loading,
         error,
         loadData,
         saveProduct,
         deleteProduct,
         saveSupplier,
-        addStock
+        addStock,
+        recordSale
       }}
     >
       {children}
