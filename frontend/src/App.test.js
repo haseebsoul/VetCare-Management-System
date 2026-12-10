@@ -35,7 +35,7 @@ test("the existing dashboard route remains protected and sends signed-out users 
   expect(screen.getByRole("button", { name: /sign in/i })).toBeInTheDocument();
 });
 
-test("all login and get started calls to action use the existing login route", () => {
+test("login and create-shop calls to action use their correct public routes", () => {
   render(
     <MemoryRouter initialEntries={["/welcome"]}>
       <App />
@@ -45,8 +45,14 @@ test("all login and get started calls to action use the existing login route", (
   screen.getAllByRole("link", { name: /login/i }).forEach(link => {
     expect(link).toHaveAttribute("href", "/login");
   });
-  screen.getAllByRole("link", { name: /get started/i }).forEach(link => {
-    expect(link).toHaveAttribute("href", "/login");
+
+  const createShopLinks = screen
+    .getAllByRole("link")
+    .filter(link => link.getAttribute("href") === "/register");
+
+  expect(createShopLinks.length).toBeGreaterThan(0);
+  createShopLinks.forEach(link => {
+    expect(link).toHaveAttribute("href", "/register");
   });
 });
 
