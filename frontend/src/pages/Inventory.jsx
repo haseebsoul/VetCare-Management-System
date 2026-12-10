@@ -5,9 +5,10 @@ import "./Operations.css";
 export default function Inventory() {
   const { products, loading, error } = useVetCare();
   const rows = products.map(product => {
-    const qty = (product.batches || []).reduce((total, batch) => total + Number(batch.quantity || 0), 0);
-    const minimum = Number(product.minStockLevel || 0);
-    return { ...product, available: qty, minimum, low: qty <= minimum };
+    // Keep the original inventory quantity and minimum-level comparison.
+    const qty = product.batches.reduce((total, batch) => total + batch.quantity, 0);
+    const minimum = product.minStockLevel;
+    return { ...product, available: qty, minimum, low: qty <= product.minStockLevel };
   });
   const lowCount = rows.filter(product => product.low).length;
   const totalUnits = rows.reduce((total, product) => total + product.available, 0);
