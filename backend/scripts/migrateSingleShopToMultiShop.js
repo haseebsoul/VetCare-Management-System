@@ -18,8 +18,18 @@ async function migrate() {
   await connectDB();
 
   try {
-    const firstLegacyUser = await User.findOne(unassignedFilter).select("_id name email");
     const legacyCollections = [Product, Supplier, StockBatch, StockTransaction, Sale];
+    const existingOrganization = await Organization.findOne({
+      slug: "vetcare-main-shop"
+    });
+
+    // If a previous attempt assigned the users but stopped while assigning
+    // the remaining collections, reuse that same owner and organization.
+    const firstLegacyUser =
+      await User.findOne(unassignedFilter).select("_id name email") ||
+      (existingOrganization?.owner
+        ? await User.findById(existingOrganization.owner).select("_id name email")
+        : null);
     const unassignedCounts = await Promise.all(
       legacyCollections.map(model => model.countDocuments(unassignedFilter))
     );
@@ -36,7 +46,7 @@ async function migrate() {
       );
     }
 
-    let organization = await Organization.findOne({ slug: "vetcare-main-shop" });
+    let organization = existingOrganization;
     if (!organization) {
       organization = await Organization.create({
         name: process.env.DEFAULT_SHOP_NAME || "VetCare Main Shop",
