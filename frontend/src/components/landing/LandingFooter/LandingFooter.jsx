@@ -26,9 +26,9 @@ export default function LandingFooter() {
         </nav>
         <div className="landing-footer-access">
           <h2>Your workspace</h2>
-          <p>Pick up where your shop day left off.</p>
+          <p>Create a private workspace for your veterinary business.</p>
           <Link to="/login">Login <span className="landing-arrow" aria-hidden="true" /></Link>
-          <Link className="footer-start-button" to="/login">Get Started <span className="landing-arrow" aria-hidden="true" /></Link>
+          <Link className="footer-start-button" to="/register">Create a shop <span className="landing-arrow" aria-hidden="true" /></Link>
         </div>
       </div>
       <div className="landing-footer-bottom"><span>© {new Date().getFullYear()} VetCare</span><span>Made for the people behind animal care.</span><a href="#welcome-top">Back to top</a></div>

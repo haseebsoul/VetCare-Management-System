@@ -1,0 +1,15 @@
+.auth-register-page .auth-panel { padding-top: 28px; padding-bottom: 28px; }
+.auth-register-page .auth-register-card { width: min(100%, 540px); padding: clamp(25px, 3vw, 38px); }
+.auth-register-page .auth-card-heading { margin-bottom: 22px; }
+.auth-register-page .auth-form { gap: 13px; }
+.auth-register-page .auth-field { gap: 6px; }
+.auth-register-page .auth-field input { height: 45px; }
+.auth-register-password-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.auth-register-note { margin: 1px 0 0; color: var(--graphite-0); font-size: 10px; line-height: 1.6; }
+.auth-register-page .auth-submit { min-height: 48px; }
+.auth-register-page .auth-card-footer > span { color: var(--graphite-0); }
+.auth-register-page .auth-card-footer > span a { color: var(--action-primary); font-weight: 700; }
+@media (max-width: 420px) {
+  .auth-register-password-grid { grid-template-columns: 1fr; gap: 13px; }
+  .auth-register-page .auth-register-card { padding: 24px 19px; }
+}

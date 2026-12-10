@@ -41,7 +41,7 @@ export default function Login() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = "VetCare Admin Sign In";
+    document.title = "VetCare Shop Sign In";
     return () => { document.title = previousTitle; };
   }, []);
 
@@ -60,6 +60,7 @@ export default function Login() {
       const data = await loginUser({ email: email.trim(), password });
       localStorage.setItem("vetcareToken", data.token);
       localStorage.setItem("vetcareUser", JSON.stringify(data.user));
+      localStorage.setItem("vetcareOrganization", JSON.stringify(data.organization));
       navigate("/", { replace: true });
     } catch (requestError) {
       setError(requestError.message || "We could not sign you in. Check your details and try again.");
@@ -102,7 +103,7 @@ export default function Login() {
 
         <div className="auth-card">
           <div className="auth-card-heading">
-            <p className="auth-form-kicker">VETCARE ADMIN</p>
+            <p className="auth-form-kicker">VETCARE SHOP ACCESS</p>
             <h1 id="login-title">Welcome back<span>.</span></h1>
             <p>Sign in to open your shop workspace.</p>
           </div>
@@ -159,12 +160,12 @@ export default function Login() {
 
           <div className="auth-security-note">
             <span className="auth-security-icon" aria-hidden="true">✓</span>
-            <p><strong>Secure administrator access</strong><br />Accounts are provisioned during controlled setup.</p>
+            <p><strong>Your shop workspace is private</strong><br />Sign in with the account created by you or your shop owner.</p>
           </div>
 
           <div className="auth-card-footer">
             <Link to="/welcome"><span aria-hidden="true">←</span> Back to VetCare</Link>
-            <span>Protected sign-in</span>
+            <span>New to VetCare? <Link to="/register">Create a shop</Link></span>
           </div>
         </div>
 

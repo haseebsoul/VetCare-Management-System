@@ -10,7 +10,7 @@ const getProductStock = product =>
   (product.batches || []).reduce((total, batch) => total + Number(batch.quantity || 0), 0);
 
 export default function Products({ category }) {
-  const { products, saveProduct, deleteProduct } = useVetCare();
+  const { products, saveProduct, deleteProduct, canManage } = useVetCare();
   const [search, setSearch] = useState("");
   const [modal, setModal] = useState(null);
 
@@ -73,11 +73,11 @@ export default function Products({ category }) {
               ? "Manage feed products, pack units and available quantities."
               : "A clear view of every item in your veterinary shop catalogue."
         }
-        action={
+        action={canManage ? (
           <button className="button button-primary" onClick={() => setModal({})}>
             <span aria-hidden="true">＋</span> Add {singular}
           </button>
-        }
+        ) : null}
       />
 
       <section className="products-overview" aria-label="Catalogue overview">
@@ -133,7 +133,7 @@ export default function Products({ category }) {
                 <th scope="col">Purchase</th>
                 <th scope="col">Sale price</th>
                 <th scope="col">Stock level</th>
-                <th scope="col">Actions</th>
+                {canManage && <th scope="col">Actions</th>}
               </tr>
             </thead>
             <tbody>
@@ -164,7 +164,7 @@ export default function Products({ category }) {
                         <strong>{stock}</strong>
                       </span>
                     </td>
-                    <td>
+                    {canManage && <td>
                       <div className="products-actions">
                         <button
                           className="text-button"
@@ -183,7 +183,7 @@ export default function Products({ category }) {
                           Delete
                         </button>
                       </div>
-                    </td>
+                    </td>}
                   </tr>
                 );
               })}
@@ -195,7 +195,7 @@ export default function Products({ category }) {
               <span className="products-empty-mark" aria-hidden="true">⌕</span>
               <strong>{categoryProducts.length === 0 ? "No products found." : "No matching products."}</strong>
               <p>Try a different search term.</p>
-              {categoryProducts.length === 0 && (
+              {categoryProducts.length === 0 && canManage && (
                 <button className="button button-primary" onClick={() => setModal({})}>
                   Add {singular}
                 </button>
@@ -205,7 +205,7 @@ export default function Products({ category }) {
         </div>
       </section>
 
-      {modal && (
+      {modal && canManage && (
         <ProductForm
           initial={modal.id ? modal : null}
           onClose={() => setModal(null)}

@@ -29,6 +29,10 @@ const groups = [
       { label: "Sales", path: "/sales", icon: "sales" },
       { label: "Reports", path: "/reports", icon: "reports" }
     ]
+  },
+  {
+    label: "ACCOUNT",
+    links: [{ label: "Shop & team settings", path: "/settings", icon: "settings" }]
   }
 ];
 
@@ -45,6 +49,7 @@ function SidebarIcon({ name }) {
     suppliers: <><circle cx="9" cy="8" r="3.2" /><path d="M3.5 20v-1.3a5.5 5.5 0 0 1 11 0V20h-11Z" /><path d="M16 5.3a3.2 3.2 0 0 1 0 6.1M17.5 14.4a4.8 4.8 0 0 1 3 4.3V20h-3" /></>,
     sales: <><path d="M6 3.5h12v17l-2.2-1.4-1.8 1.4-2-1.4-2 1.4-1.8-1.4L6 20.5v-17Z" /><path d="M9 8h6M9 12h6M9 16h3" /></>,
     reports: <><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7" /><path d="M3 20.5h18" /></>,
+    settings: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 1.3v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-1.3l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-1.3-3H3.3a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 1.3-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-1.3v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 1.3l.1-.1a1.8 1.8 0 1 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 1.3 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-1.3 3Z" /></>,
     logout: <><path d="M10 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H10" /><path d="M14 16l4-4-4-4M18 12H9" /></>
   };
 
@@ -89,7 +94,7 @@ export default function Sidebar({ account, isOpen, onNavigate, onLogout }) {
       <div className="app-sidebar-bottom">
         <div className="app-sidebar-account">
           <span className="app-account-avatar"><AccountGlyph /></span>
-          <span className="app-account-copy"><strong>{accountName}</strong>{account?.name && account?.email && <small>{account.email}</small>}</span>
+          <span className="app-account-copy"><strong>{accountName}</strong>{account?.email && <small>{account.email}</small>}{account?.role && <small className="app-account-role">{account.role}</small>}</span>
         </div>
         <button className="app-sidebar-logout" type="button" onClick={onLogout}>
           <SidebarIcon name="logout" />

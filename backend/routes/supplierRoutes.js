@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const protect = require("../middleware/authMiddleware");
-
+const authorizeRoles = require("../middleware/authorizeRoles");
 const {
   getSuppliers,
   createSupplier,
@@ -10,10 +10,10 @@ const {
   deleteSupplier
 } = require("../controllers/supplierController");
 
-// All supplier routes require a valid JWT
-router.get("/", protect, getSuppliers);
-router.post("/", protect, createSupplier);
-router.put("/:id", protect, updateSupplier);
-router.delete("/:id", protect, deleteSupplier);
+router.use(protect);
+router.get("/", getSuppliers);
+router.post("/", authorizeRoles("owner", "manager"), createSupplier);
+router.put("/:id", authorizeRoles("owner", "manager"), updateSupplier);
+router.delete("/:id", authorizeRoles("owner", "manager"), deleteSupplier);
 
 module.exports = router;

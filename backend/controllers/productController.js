@@ -1,93 +1,97 @@
 const Product = require("../models/Product");
 const StockBatch = require("../models/StockBatch");
 
-// GET all products with their stock batches
+const allowedFields = [
+  "name", "category", "type", "brand", "description",
+  "purchasePrice", "salePrice", "unit", "minStockLevel", "isActive"
+];
+
+const pickProductFields = body => Object.fromEntries(
+  allowedFields
+    .filter(field => Object.prototype.hasOwnProperty.call(body, field))
+    .map(field => [field, body[field]])
+);
+
+// Every query is constrained by the organization resolved from the JWT.
 exports.getProducts = async (req, res) => {
   try {
-    const products = await Product.find().sort({ createdAt: -1 });
+    const products = await Product.find({ organization: req.organizationId })
+      .sort({ createdAt: -1 });
+    const batches = await StockBatch.find({ organization: req.organizationId })
+      .select("product batchNumber quantityRemaining expiryDate");
 
-    const batches = await StockBatch.find();
-
-    const result = products.map(product => {
-      const productBatches = batches
+    const result = products.map(product => ({
+      ...product.toObject(),
+      id: product._id,
+      batches: batches
         .filter(batch => batch.product.toString() === product._id.toString())
         .map(batch => ({
           id: batch._id,
           batchNumber: batch.batchNumber,
           quantity: batch.quantityRemaining,
           expiryDate: batch.expiryDate || ""
-        }));
+        }))
+    }));
 
-      return {
-        ...product.toObject(),
-        id: product._id,
-        batches: productBatches
-      };
-    });
-
-    res.json(result);
+    return res.json(result);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: "Unable to load this shop's products." });
   }
 };
 
-// CREATE product
 exports.createProduct = async (req, res) => {
   try {
-    const product = await Product.create(req.body);
+    const data = pickProductFields(req.body);
+    const product = await Product.create({
+      ...data,
+      organization: req.organizationId
+    });
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "Product created successfully",
       product
     });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    return res.status(400).json({ message: error.message });
   }
 };
 
-// UPDATE product
 exports.updateProduct = async (req, res) => {
   try {
-    const product = await Product.findByIdAndUpdate(
-      req.params.id,
-      req.body,
+    const product = await Product.findOneAndUpdate(
+      { _id: req.params.id, organization: req.organizationId },
+      { $set: pickProductFields(req.body) },
       { new: true, runValidators: true }
     );
 
-    if (!product) {
-      return res.status(404).json({ message: "Product not found" });
-    }
+    if (!product) return res.status(404).json({ message: "Product not found." });
 
-    res.json({
-      message: "Product updated successfully",
-      product
-    });
+    return res.json({ message: "Product updated successfully", product });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    return res.status(400).json({ message: error.message });
   }
 };
 
-// DELETE product
 exports.deleteProduct = async (req, res) => {
   try {
+    const productFilter = { _id: req.params.id, organization: req.organizationId };
+    const product = await Product.findOne(productFilter);
+    if (!product) return res.status(404).json({ message: "Product not found." });
+
     const batchExists = await StockBatch.exists({
-      product: req.params.id
+      product: product._id,
+      organization: req.organizationId
     });
 
     if (batchExists) {
       return res.status(400).json({
-        message: "Cannot delete a product that has stock batches"
+        message: "Cannot delete a product that has stock batches."
       });
     }
 
-    const product = await Product.findByIdAndDelete(req.params.id);
-
-    if (!product) {
-      return res.status(404).json({ message: "Product not found" });
-    }
-
-    res.json({ message: "Product deleted successfully" });
+    await Product.deleteOne(productFilter);
+    return res.json({ message: "Product deleted successfully" });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: "Unable to delete this product." });
   }
 };

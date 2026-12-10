@@ -5,6 +5,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Layout from "./components/Layout";
 
 import Login from "./pages/Login";
+import Register from "./pages/Register";
+import WorkspaceSettings from "./pages/WorkspaceSettings";
 import Dashboard from "./pages/Dashboard";
 import Products from "./pages/Products";
 import Medicines from "./pages/Medicines";
@@ -22,6 +24,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
       <Route path="/welcome" element={<Welcome />} />
 
       <Route
@@ -43,6 +46,7 @@ export default function App() {
         <Route path="/suppliers" element={<Suppliers />} />
         <Route path="/sales" element={<Sales />} />
         <Route path="/reports" element={<Reports />} />
+        <Route path="/settings" element={<WorkspaceSettings />} />
       </Route>
 
       <Route path="/404" element={<NotFound />} />

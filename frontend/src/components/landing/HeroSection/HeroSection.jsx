@@ -17,7 +17,7 @@ export default function HeroSection() {
           <h1 id="welcome-title">Better stock.<br />More room<br />for <em>care.</em></h1>
           <p className="hero-description">VetCare brings your products, suppliers, and everyday stock records into one clear place, so you can spend less time searching and more time looking after the work that matters.</p>
           <div className="hero-actions">
-            <Link className="hero-primary-cta" to="/login">Get Started <span className="hero-arrow" aria-hidden="true" /></Link>
+            <Link className="hero-primary-cta" to="/register">Create your shop <span className="hero-arrow" aria-hidden="true" /></Link>
             <a className="hero-secondary-cta" href="#platform"><span className="hero-play-icon" aria-hidden="true" /> Explore VetCare</a>
           </div>
           <p className="hero-assurance"><span />Built for the people behind animal care</p>
