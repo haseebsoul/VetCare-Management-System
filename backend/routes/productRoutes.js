@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 
 const protect = require("../middleware/authMiddleware");
-
+const authorizeRoles = require("../middleware/authorizeRoles");
 const {
   getProducts,
   createProduct,
@@ -10,10 +10,10 @@ const {
   deleteProduct
 } = require("../controllers/productController");
 
-// All product routes require a valid JWT
-router.get("/", protect, getProducts);
-router.post("/", protect, createProduct);
-router.put("/:id", protect, updateProduct);
-router.delete("/:id", protect, deleteProduct);
+router.use(protect);
+router.get("/", getProducts);
+router.post("/", authorizeRoles("owner", "manager"), createProduct);
+router.put("/:id", authorizeRoles("owner", "manager"), updateProduct);
+router.delete("/:id", authorizeRoles("owner", "manager"), deleteProduct);
 
 module.exports = router;
