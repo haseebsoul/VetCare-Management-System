@@ -240,3 +240,33 @@ exports.updateMember = async (req, res) => {
     return res.status(400).json({ message: "Unable to update this team account." });
   }
 };
+
+
+// Every member can change their own password after signing in.
+exports.changePassword = async (req, res) => {
+  try {
+    const currentPassword = req.body.currentPassword;
+    const newPassword = req.body.newPassword;
+
+    if (!validPassword(newPassword)) {
+      return res.status(400).json({ message: "New password must be at least 8 characters and no more than 72 bytes." });
+    }
+
+    const user = await User.findOne({
+      _id: req.user._id,
+      organization: req.organizationId,
+      isActive: true
+    }).select("+password");
+
+    if (!user || !(await bcrypt.compare(currentPassword || "", user.password))) {
+      return res.status(400).json({ message: "Current password is incorrect." });
+    }
+
+    user.password = await bcrypt.hash(newPassword, 12);
+    await user.save();
+
+    return res.json({ message: "Password updated successfully." });
+  } catch (error) {
+    return res.status(400).json({ message: "Unable to update your password." });
+  }
+};
