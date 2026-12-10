@@ -34,12 +34,12 @@ export default function LandingNav() {
         <nav id="landing-navigation" className={"landing-nav-links" + (menuOpen ? " is-open" : "")} aria-label="Main navigation">
           {links.map(link => <a href={link.href} key={link.label} onClick={closeMenu}>{link.label}</a>)}
           <Link className="landing-mobile-login" to="/login" onClick={closeMenu}>Login</Link>
-          <Link className="landing-mobile-start" to="/login" onClick={closeMenu}>Get Started <span className="landing-arrow" aria-hidden="true" /></Link>
+          <Link className="landing-mobile-start" to="/register" onClick={closeMenu}>Create Shop <span className="landing-arrow" aria-hidden="true" /></Link>
         </nav>
 
         <div className="landing-nav-actions">
           <Link className="landing-login" to="/login">Login</Link>
-          <Link className="landing-nav-cta" to="/login">Get Started <span className="landing-arrow" aria-hidden="true" /></Link>
+          <Link className="landing-nav-cta" to="/register">Create Shop <span className="landing-arrow" aria-hidden="true" /></Link>
         </div>
 
         <button className={"landing-menu-toggle" + (menuOpen ? " is-open" : "")} style={{ display: "flex" }} type="button" aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={menuOpen} aria-controls="landing-navigation" onClick={() => setMenuOpen(!menuOpen)}>
