@@ -278,3 +278,320 @@ a { text-underline-offset: 3px; }
   .app-shell .app-navbar-title h1 { font-size: 16px; }
   .app-shell .content.app-content { padding-right: 13px; padding-left: 13px; }
 }
+
+/* Phase 3F — final authenticated workspace consistency pass.
+   Shared visual rules only: page data, handlers, state and calculations are untouched. */
+:root {
+  --vc-card-radius: 12px;
+  --vc-control-radius: 7px;
+  --vc-panel-shadow: 0 6px 20px rgba(35,47,39,.035);
+  --vc-panel-shadow-hover: 0 11px 25px rgba(35,47,39,.065);
+  --vc-row-hover: #f7f9f5;
+}
+
+/* One clear type scale and header rhythm across every management page. */
+.app-shell .app-page-header {
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 23px;
+}
+.app-shell .app-page-header h1,
+.app-shell .dashboard-page .app-page-header h1,
+.app-shell .reports-page .app-page-header h1 {
+  color: var(--vc-ink);
+  font-size: clamp(27px, 2.8vw, 36px);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.08;
+}
+.app-shell .app-page-header p {
+  max-width: 720px;
+  margin-top: 8px;
+  color: #737e76;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.app-shell .app-page-heading-action { gap: 8px; }
+.app-shell .app-page-heading-action .button { white-space: nowrap; }
+
+/* Shared card treatment for all metric groups and management panels. */
+.app-shell .products-metric,
+.app-shell .operations-metric,
+.app-shell .commerce-metric,
+.app-shell .reports-metric {
+  min-width: 0;
+  border: 1px solid var(--vc-line);
+  border-radius: var(--vc-card-radius);
+  background: var(--vc-white);
+  box-shadow: var(--vc-panel-shadow);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.app-shell .products-metric:hover,
+.app-shell .operations-metric:hover,
+.app-shell .commerce-metric:hover,
+.app-shell .reports-metric:hover {
+  border-color: #cbd9cd;
+  box-shadow: var(--vc-panel-shadow-hover);
+}
+.app-shell .products-catalogue,
+.app-shell .operations-panel,
+.app-shell .commerce-panel,
+.app-shell .reports-panel,
+.app-shell .dashboard-page .dashboard-panel {
+  min-width: 0;
+  border: 1px solid var(--vc-line);
+  border-radius: var(--vc-card-radius);
+  background: var(--vc-white);
+  box-shadow: var(--vc-panel-shadow);
+}
+.app-shell .products-toolbar,
+.app-shell .operations-panel-head,
+.app-shell .commerce-panel-heading,
+.app-shell .reports-panel-heading {
+  gap: 14px;
+  border-bottom-color: #e9eae3;
+}
+.app-shell .products-toolbar-copy strong,
+.app-shell .operations-panel-head strong,
+.app-shell .commerce-panel-heading h2,
+.app-shell .reports-panel-heading h2,
+.app-shell .dashboard-panel-heading h2 {
+  color: var(--vc-ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.app-shell .products-toolbar-copy span,
+.app-shell .operations-panel-head span,
+.app-shell .commerce-panel-heading p,
+.app-shell .reports-panel-heading p,
+.app-shell .dashboard-panel-heading p {
+  color: #7b857e;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Tables share the same row rhythm and remain horizontally scrollable on narrow screens. */
+.app-shell .table-wrap {
+  max-width: 100%;
+  border-color: var(--vc-line);
+  border-radius: 8px;
+  scrollbar-color: #c7d1c8 #f2f3ee;
+  scrollbar-width: thin;
+}
+.app-shell .table-wrap::-webkit-scrollbar { height: 7px; }
+.app-shell .table-wrap::-webkit-scrollbar-track { background: #f2f3ee; }
+.app-shell .table-wrap::-webkit-scrollbar-thumb { border: 1px solid #f2f3ee; border-radius: 99px; background: #c7d1c8; }
+.app-shell table { border-collapse: separate; border-spacing: 0; }
+.app-shell th {
+  height: 40px;
+  padding: 11px 13px;
+  background: #f1f3ed;
+  color: #707a72;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.app-shell td {
+  height: 51px;
+  padding: 12px 13px;
+  border-bottom: 1px solid #eeefe9;
+  color: #59655d;
+  font-size: 10px;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+.app-shell tbody tr:last-child td { border-bottom: 0; }
+.app-shell tbody tr:hover td { background: var(--vc-row-hover); }
+.app-shell td strong { color: #303a33; }
+.app-shell .products-table .product-name-cell,
+.app-shell .operations-primary-cell { min-width: 150px; }
+
+/* Consistent action, filter, and input states. */
+.app-shell .button,
+.app-shell .products-filter,
+.app-shell .text-button,
+.app-shell .app-sidebar-link,
+.app-shell .app-sidebar-logout {
+  -webkit-tap-highlight-color: transparent;
+}
+.app-shell .button:focus-visible,
+.app-shell .products-filter:focus-visible,
+.app-shell .text-button:focus-visible,
+.app-shell a:focus-visible,
+.app-shell input:focus-visible,
+.app-shell select:focus-visible,
+.app-shell textarea:focus-visible {
+  outline: 3px solid rgba(76,141,103,.58);
+  outline-offset: 2px;
+}
+.app-shell input:not([type="checkbox"]):not([type="radio"]),
+.app-shell select,
+.app-shell textarea {
+  min-width: 0;
+  border-radius: var(--vc-control-radius);
+  color: var(--vc-ink);
+}
+.app-shell input::placeholder,
+.app-shell textarea::placeholder { color: #9aa39b; }
+.app-shell input:disabled,
+.app-shell select:disabled,
+.app-shell textarea:disabled { cursor: not-allowed; opacity: .68; }
+.app-shell .products-filter { border-radius: 6px; }
+.app-shell .products-filter[aria-pressed="true"] {
+  border-color: #d5e4d8;
+  background: #eaf2ec;
+  color: #205b3e;
+}
+
+/* Make modal forms feel like the same application as the underlying pages. */
+.app-shell .modal {
+  width: min(100% - 28px, 620px);
+  border: 1px solid #e1e4dc;
+  border-radius: 13px;
+  background: var(--vc-white);
+}
+.app-shell .modal-heading {
+  gap: 12px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e9eae3;
+}
+.app-shell .modal-heading h2 {
+  color: var(--vc-ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+.app-shell .form-grid label {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  color: #59655d;
+  font-size: 10px;
+  font-weight: 600;
+}
+.app-shell .form-grid input,
+.app-shell .form-grid select,
+.app-shell .form-grid textarea {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #dfe2da;
+  border-radius: 7px;
+  padding: 9px 11px;
+  background: #fffefb;
+  font-size: 11px;
+}
+.app-shell .form-grid textarea { min-height: 92px; resize: vertical; }
+.app-shell .form-grid input:focus,
+.app-shell .form-grid select:focus,
+.app-shell .form-grid textarea:focus {
+  border-color: #91b39a;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(36,107,75,.09);
+}
+.app-shell .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-top: 7px;
+}
+
+/* Empty and feedback states use a consistent content width and readable line length. */
+.app-shell .products-empty,
+.app-shell .operations-empty,
+.app-shell .commerce-empty {
+  min-width: 0;
+  padding: 42px 20px;
+}
+.app-shell .products-empty p,
+.app-shell .operations-empty p,
+.app-shell .commerce-empty p {
+  max-width: 430px;
+  color: #778179;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.app-shell .operations-feedback,
+.app-shell .commerce-feedback {
+  border-radius: 7px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Tablet and mobile: preserve readable cards and prevent accidental page-wide overflow. */
+@media (max-width: 980px) {
+  .app-shell .app-page-header h1,
+  .app-shell .dashboard-page .app-page-header h1,
+  .app-shell .reports-page .app-page-header h1 {
+    font-size: clamp(26px, 4vw, 33px);
+  }
+}
+@media (max-width: 760px) {
+  .app-shell .app-page-header { gap: 12px; margin-bottom: 18px; }
+  .app-shell .app-page-heading-action { width: 100%; }
+  .app-shell .app-page-heading-action .button { flex: 1 1 auto; }
+  .app-shell .products-overview,
+  .app-shell .operations-metrics,
+  .app-shell .commerce-metrics,
+  .app-shell .reports-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .app-shell .products-metric,
+  .app-shell .operations-metric,
+  .app-shell .commerce-metric,
+  .app-shell .reports-metric {
+    min-height: 92px;
+    padding: 13px;
+  }
+  .app-shell .products-metric-copy strong,
+  .app-shell .operations-metric-copy strong,
+  .app-shell .commerce-metric strong,
+  .app-shell .reports-metric-copy strong { font-size: 19px; }
+  .app-shell .products-toolbar { padding: 15px; }
+  .app-shell .products-filters { gap: 5px; padding: 10px 13px; }
+  .app-shell .operations-panel-head,
+  .app-shell .commerce-panel-heading,
+  .app-shell .reports-panel-heading { padding: 16px; }
+  .app-shell .products-empty,
+  .app-shell .operations-empty,
+  .app-shell .commerce-empty { padding: 34px 15px; }
+}
+@media (max-width: 440px) {
+  .app-shell .products-overview,
+  .app-shell .operations-metrics,
+  .app-shell .commerce-metrics,
+  .app-shell .reports-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .products-metric,
+  .app-shell .operations-metric,
+  .app-shell .commerce-metric,
+  .app-shell .reports-metric {
+    min-height: 78px;
+    align-items: center;
+    flex-direction: row;
+  }
+  .app-shell .products-metric-icon,
+  .app-shell .operations-metric-icon,
+  .app-shell .commerce-metric-icon,
+  .app-shell .reports-metric-icon {
+    flex: 0 0 33px;
+    width: 33px;
+    height: 33px;
+  }
+  .app-shell .app-navbar-title h1 { max-width: 44vw; }
+  .app-shell .form-actions { flex-direction: column-reverse; }
+  .app-shell .form-actions .button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .products-metric,
+  .app-shell .operations-metric,
+  .app-shell .commerce-metric,
+  .app-shell .reports-metric {
+    transition: none;
+  }
+}
+
