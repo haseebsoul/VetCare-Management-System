@@ -1,111 +1,242 @@
-const User = require("../models/User");
+const crypto = require("crypto");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const User = require("../models/User");
+const Organization = require("../models/Organization");
 
-// Generate JWT token
-const generateToken = (id) => {
+const normalizeEmail = value => String(value || "").trim().toLowerCase();
+const emailIsValid = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+const validPassword = value =>
+  typeof value === "string" &&
+  value.length >= 8 &&
+  Buffer.byteLength(value, "utf8") <= 72;
+
+const publicUser = user => ({
+  id: user._id,
+  name: user.name,
+  email: user.email,
+  role: user.role
+});
+
+const publicOrganization = organization => ({
+  id: organization._id,
+  name: organization.name,
+  slug: organization.slug,
+  plan: organization.plan,
+  timezone: organization.timezone
+});
+
+const generateToken = user => {
+  if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is not configured.");
   return jwt.sign(
-    { id },
+    { id: user._id, organizationId: user.organization, role: user.role },
     process.env.JWT_SECRET,
-    { expiresIn: "1d" }
+    { expiresIn: "1d", issuer: "vetcare" }
   );
 };
 
-// Admin login
-exports.login = async (req, res) => {
-  try {
-    const { email, password } = req.body;
-
-    if (!email || !password) {
-      return res.status(400).json({
-        message: "Email and password are required."
-      });
-    }
-
-    // Find admin by email
-    const user = await User.findOne({
-      email: email.toLowerCase().trim()
-    });
-
-    if (!user) {
-      return res.status(401).json({
-        message: "Invalid email or password."
-      });
-    }
-
-    // Compare entered password with hashed password
-    const isMatch = await bcrypt.compare(password, user.password);
-
-    if (!isMatch) {
-      return res.status(401).json({
-        message: "Invalid email or password."
-      });
-    }
-
-    res.json({
-      message: "Login successful.",
-      token: generateToken(user._id),
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email
-      }
-    });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
+const makeSlug = name => {
+  const base = String(name)
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 36) || "veterinary-shop";
+  return `${base}-${crypto.randomBytes(3).toString("hex")}`;
 };
 
-// Get logged-in admin profile
-exports.getProfile = async (req, res) => {
-  res.json({
-    user: req.user
-  });
-};
+// Public registration creates a new isolated shop and its first owner.
+exports.registerShop = async (req, res) => {
+  let organization;
 
-// Create the first admin only
-exports.createFirstAdmin = async (req, res) => {
   try {
-    const existingAdmin = await User.findOne();
+    const shopName = String(req.body.shopName || "").trim();
+    const name = String(req.body.name || "").trim();
+    const email = normalizeEmail(req.body.email);
+    const password = req.body.password;
 
-    if (existingAdmin) {
-      return res.status(403).json({
-        message: "An admin account already exists."
-      });
+    if (shopName.length < 2 || shopName.length > 120) {
+      return res.status(400).json({ message: "Shop name must contain 2 to 120 characters." });
+    }
+    if (name.length < 2 || name.length > 100) {
+      return res.status(400).json({ message: "Your name must contain 2 to 100 characters." });
+    }
+    if (!emailIsValid(email) || email.length > 254) {
+      return res.status(400).json({ message: "Enter a valid email address." });
+    }
+    if (!validPassword(password)) {
+      return res.status(400).json({ message: "Password must be at least 8 characters and no more than 72 bytes." });
+    }
+    if (await User.exists({ email })) {
+      return res.status(409).json({ message: "An account with this email already exists. Sign in instead." });
     }
 
-    const { name, email, password } = req.body;
-
-    if (!name || !email || !password || password.length < 8) {
-      return res.status(400).json({
-        message: "Name, valid email and password of at least 8 characters are required."
-      });
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 12);
+    organization = await Organization.create({
+      name: shopName,
+      slug: makeSlug(shopName),
+      plan: "free"
+    });
 
     const user = await User.create({
       name,
-      email: email.toLowerCase().trim(),
-      password: hashedPassword
+      email,
+      password: await bcrypt.hash(password, 12),
+      organization: organization._id,
+      role: "owner"
     });
 
-    res.status(201).json({
-      message: "First admin created successfully.",
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email
-      }
+    organization.owner = user._id;
+    await organization.save();
+
+    return res.status(201).json({
+      message: "Your VetCare shop has been created.",
+      token: generateToken(user),
+      user: publicUser(user),
+      organization: publicOrganization(organization)
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    if (organization?._id) {
+      await Organization.deleteOne({ _id: organization._id }).catch(() => {});
+    }
+    if (error.code === 11000) {
+      return res.status(409).json({ message: "This email or shop identifier is already in use." });
+    }
+    return res.status(500).json({ message: "We could not create your shop. Please try again." });
   }
 };
 
-// Logout is handled by clearing the token on the frontend
-exports.logout = async (req, res) => {
-  res.json({
-    message: "Logout successful. Clear your token on the client."
+// Sign in to an existing shop account.
+exports.login = async (req, res) => {
+  try {
+    const email = normalizeEmail(req.body.email);
+    const password = req.body.password;
+
+    if (!email || !password) {
+      return res.status(400).json({ message: "Email and password are required." });
+    }
+
+    const user = await User.findOne({ email }).select("+password");
+    if (!user || !user.isActive) {
+      return res.status(401).json({ message: "Invalid email or password." });
+    }
+
+    const matches = await bcrypt.compare(password, user.password);
+    if (!matches) {
+      return res.status(401).json({ message: "Invalid email or password." });
+    }
+
+    const organization = await Organization.findOne({
+      _id: user.organization,
+      status: "active"
+    });
+
+    if (!organization) {
+      return res.status(403).json({ message: "This shop workspace is unavailable." });
+    }
+
+    return res.json({
+      message: "Login successful.",
+      token: generateToken(user),
+      user: publicUser(user),
+      organization: publicOrganization(organization)
+    });
+  } catch (error) {
+    return res.status(500).json({ message: "Unable to sign in at the moment." });
+  }
+};
+
+exports.getProfile = async (req, res) => {
+  return res.json({
+    user: publicUser(req.user),
+    organization: publicOrganization(req.organization)
   });
+};
+
+exports.logout = async (req, res) => {
+  return res.json({ message: "Logout successful. Clear your token on the client." });
+};
+
+// Shop owners can provision named employee accounts. Public sign-up cannot
+// attach a user to an existing shop; only an authenticated owner can do so.
+exports.getMembers = async (req, res) => {
+  const members = await User.find({ organization: req.organizationId })
+    .select("name email role isActive createdAt")
+    .sort({ createdAt: 1 });
+  return res.json(members);
+};
+
+exports.createMember = async (req, res) => {
+  try {
+    const name = String(req.body.name || "").trim();
+    const email = normalizeEmail(req.body.email);
+    const password = req.body.password;
+    const role = req.body.role;
+
+    if (name.length < 2 || name.length > 100) {
+      return res.status(400).json({ message: "Member name must contain 2 to 100 characters." });
+    }
+    if (!emailIsValid(email) || email.length > 254) {
+      return res.status(400).json({ message: "Enter a valid email address." });
+    }
+    if (!validPassword(password)) {
+      return res.status(400).json({ message: "Temporary password must be at least 8 characters and no more than 72 bytes." });
+    }
+    if (!["manager", "staff"].includes(role)) {
+      return res.status(400).json({ message: "Choose Manager or Staff. Owner access cannot be assigned here." });
+    }
+    if (await User.exists({ email })) {
+      return res.status(409).json({ message: "An account with this email already exists." });
+    }
+
+    const user = await User.create({
+      name,
+      email,
+      password: await bcrypt.hash(password, 12),
+      organization: req.organizationId,
+      role
+    });
+
+    return res.status(201).json({ message: "Team account created.", user: publicUser(user) });
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({ message: "An account with this email already exists." });
+    }
+    return res.status(400).json({ message: "Unable to create this team account." });
+  }
+};
+
+exports.updateMember = async (req, res) => {
+  try {
+    const { role, isActive } = req.body;
+    const member = await User.findOne({
+      _id: req.params.id,
+      organization: req.organizationId
+    });
+
+    if (!member) return res.status(404).json({ message: "Team member not found." });
+    if (member.role === "owner") {
+      return res.status(403).json({ message: "The shop owner account cannot be changed here." });
+    }
+    if (member._id.equals(req.user._id)) {
+      return res.status(400).json({ message: "You cannot deactivate or change your own account here." });
+    }
+    if (role !== undefined && !["manager", "staff"].includes(role)) {
+      return res.status(400).json({ message: "Only Manager and Staff roles can be assigned." });
+    }
+    if (isActive !== undefined && typeof isActive !== "boolean") {
+      return res.status(400).json({ message: "isActive must be true or false." });
+    }
+
+    if (role !== undefined) member.role = role;
+    if (isActive !== undefined) member.isActive = isActive;
+    await member.save();
+
+    return res.json({
+      message: "Team account updated.",
+      user: publicUser(member),
+      isActive: member.isActive
+    });
+  } catch (error) {
+    return res.status(400).json({ message: "Unable to update this team account." });
+  }
 };
