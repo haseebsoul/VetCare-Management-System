@@ -4,7 +4,7 @@
   "description": "VetCare multi-shop management API",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Backend API smoke checks are documented in docs/MULTI_SHOP_PLATFORM.md\"",
+    "test": "node --test",
     "start": "node server.js",
     "dev": "nodemon server.js",
     "migrate:tenants": "node scripts/migrateSingleShopToMultiShop.js"
@@ -24,4 +24,4 @@
   "devDependencies": {
     "nodemon": "^3.1.14"
   }
-}\n
+}
