@@ -22,7 +22,7 @@ export default function Products({ category }) {
   // These figures summarize existing records for display only.
   const summary = useMemo(() => {
     const lowStock = categoryProducts.filter(
-      product => getProductStock(product) <= Number(product.minStockLevel || 0)
+      product => getProductStock(product) <= product.minStockLevel
     ).length;
     const totalUnits = categoryProducts.reduce(
       (total, product) => total + getProductStock(product),
