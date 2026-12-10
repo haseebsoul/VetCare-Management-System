@@ -1,63 +1,64 @@
 const Supplier = require("../models/Supplier");
 
-// GET all suppliers
+const allowedFields = ["name", "phone", "email", "address", "notes"];
+const pickSupplierFields = body => Object.fromEntries(
+  allowedFields
+    .filter(field => Object.prototype.hasOwnProperty.call(body, field))
+    .map(field => [field, body[field]])
+);
+
 exports.getSuppliers = async (req, res) => {
   try {
-    const suppliers = await Supplier.find().sort({ createdAt: -1 });
-
-    res.json(suppliers);
+    const suppliers = await Supplier.find({ organization: req.organizationId })
+      .sort({ createdAt: -1 });
+    return res.json(suppliers);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: "Unable to load this shop's suppliers." });
   }
 };
 
-// CREATE supplier
 exports.createSupplier = async (req, res) => {
   try {
-    const supplier = await Supplier.create(req.body);
+    const supplier = await Supplier.create({
+      ...pickSupplierFields(req.body),
+      organization: req.organizationId
+    });
 
-    res.status(201).json({
+    return res.status(201).json({
       message: "Supplier created successfully",
       supplier
     });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    return res.status(400).json({ message: error.message });
   }
 };
 
-// UPDATE supplier
 exports.updateSupplier = async (req, res) => {
   try {
-    const supplier = await Supplier.findByIdAndUpdate(
-      req.params.id,
-      req.body,
+    const supplier = await Supplier.findOneAndUpdate(
+      { _id: req.params.id, organization: req.organizationId },
+      { $set: pickSupplierFields(req.body) },
       { new: true, runValidators: true }
     );
 
-    if (!supplier) {
-      return res.status(404).json({ message: "Supplier not found" });
-    }
+    if (!supplier) return res.status(404).json({ message: "Supplier not found." });
 
-    res.json({
-      message: "Supplier updated successfully",
-      supplier
-    });
+    return res.json({ message: "Supplier updated successfully", supplier });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    return res.status(400).json({ message: error.message });
   }
 };
 
-// DELETE supplier
 exports.deleteSupplier = async (req, res) => {
   try {
-    const supplier = await Supplier.findByIdAndDelete(req.params.id);
+    const supplier = await Supplier.findOneAndDelete({
+      _id: req.params.id,
+      organization: req.organizationId
+    });
 
-    if (!supplier) {
-      return res.status(404).json({ message: "Supplier not found" });
-    }
-
-    res.json({ message: "Supplier deleted successfully" });
+    if (!supplier) return res.status(404).json({ message: "Supplier not found." });
+    return res.json({ message: "Supplier deleted successfully" });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: "Unable to delete this supplier." });
   }
 };
