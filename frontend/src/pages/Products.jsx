@@ -10,7 +10,7 @@ const getProductStock = product =>
   (product.batches || []).reduce((total, batch) => total + Number(batch.quantity || 0), 0);
 
 export default function Products({ category }) {
-  const { products, saveProduct, deleteProduct } = useVetCare();
+  const { products, saveProduct, deleteProduct, canManage } = useVetCare();
   const [search, setSearch] = useState("");
   const [modal, setModal] = useState(null);
 
@@ -133,7 +133,7 @@ export default function Products({ category }) {
                 <th scope="col">Purchase</th>
                 <th scope="col">Sale price</th>
                 <th scope="col">Stock level</th>
-                <th scope="col">Actions</th>
+                {canManage && <th scope="col">Actions</th>}
               </tr>
             </thead>
             <tbody>
@@ -205,7 +205,7 @@ export default function Products({ category }) {
         </div>
       </section>
 
-      {modal && (
+      {modal && canManage && (
         <ProductForm
           initial={modal.id ? modal : null}
           onClose={() => setModal(null)}
