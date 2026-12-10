@@ -14,6 +14,8 @@ const unassignedFilter = {
   $or: [{ organization: { $exists: false } }, { organization: null }]
 };
 
+const isDryRun = process.argv.includes("--dry-run");
+
 async function migrate() {
   await connectDB();
 
@@ -23,18 +25,43 @@ async function migrate() {
       slug: "vetcare-main-shop"
     });
 
-    // If a previous attempt assigned the users but stopped while assigning
-    // the remaining collections, reuse that same owner and organization.
-    const firstLegacyUser =
-      await User.findOne(unassignedFilter).select("_id name email") ||
-      (existingOrganization?.owner
-        ? await User.findById(existingOrganization.owner).select("_id name email")
-        : null);
+    // On retries, always keep the owner already recorded on the migration
+    // organization. This avoids selecting another unassigned employee as owner.
+    let recordedOwner = null;
+    if (existingOrganization?.owner) {
+      recordedOwner = await User.findById(existingOrganization.owner)
+        .select("_id name email organization");
+
+      if (!recordedOwner) {
+        throw new Error(
+          "The VetCare Main Shop workspace points to an owner account that cannot be found. " +
+          "Stop and inspect the database before continuing."
+        );
+      }
+
+      if (
+        recordedOwner.organization &&
+        String(recordedOwner.organization) !== String(existingOrganization._id)
+      ) {
+        throw new Error(
+          "The recorded migration owner belongs to a different workspace. " +
+          "Stop and inspect the database before continuing."
+        );
+      }
+    }
+
+    // The original single-shop system created its administrator first.
+    // Use the oldest unassigned account only when no migration owner is recorded.
+    const firstLegacyUser = recordedOwner || await User.findOne(unassignedFilter)
+      .sort({ createdAt: 1, _id: 1 })
+      .select("_id name email organization");
+
+    const unassignedUserCount = await User.countDocuments(unassignedFilter);
     const unassignedCounts = await Promise.all(
       legacyCollections.map(model => model.countDocuments(unassignedFilter))
     );
 
-    if (!firstLegacyUser && unassignedCounts.every(count => count === 0)) {
+    if (unassignedUserCount === 0 && unassignedCounts.every(count => count === 0)) {
       console.log("No unassigned legacy shop data found. No migration was necessary.");
       return;
     }
@@ -46,10 +73,47 @@ async function migrate() {
       );
     }
 
+    const targetName =
+      existingOrganization?.name ||
+      process.env.DEFAULT_SHOP_NAME ||
+      "VetCare Main Shop";
+
+    const preview = {
+      mode: isDryRun ? "DRY RUN — no database changes will be made" : "EXECUTION",
+      organizationAction: existingOrganization ? "reuse existing workspace" : "create workspace",
+      targetOrganization: {
+        id: existingOrganization?._id?.toString() || "(will be created)",
+        name: targetName,
+        slug: "vetcare-main-shop"
+      },
+      ownerCandidate: {
+        id: firstLegacyUser._id.toString(),
+        name: firstLegacyUser.name,
+        email: firstLegacyUser.email
+      },
+      unassignedRecords: {
+        users: unassignedUserCount,
+        products: unassignedCounts[0],
+        suppliers: unassignedCounts[1],
+        stockBatches: unassignedCounts[2],
+        stockTransactions: unassignedCounts[3],
+        sales: unassignedCounts[4]
+      }
+    };
+
+    console.log("Migration preview:");
+    console.log(JSON.stringify(preview, null, 2));
+
+    if (isDryRun) {
+      console.log("Dry run complete. No users, organizations, products, suppliers, batches, transactions, sales or indexes were changed.");
+      console.log("Review the owner and counts above before taking a verified backup and running the actual migration.");
+      return;
+    }
+
     let organization = existingOrganization;
     if (!organization) {
       organization = await Organization.create({
-        name: process.env.DEFAULT_SHOP_NAME || "VetCare Main Shop",
+        name: targetName,
         slug: "vetcare-main-shop",
         owner: firstLegacyUser._id,
         plan: "free"
