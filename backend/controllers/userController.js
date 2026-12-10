@@ -84,6 +84,7 @@ exports.registerShop = async (req, res) => {
       organization: organization._id,
       role: "owner"
     });
+    createdUser = user;
 
     organization.owner = user._id;
     await organization.save();
@@ -95,6 +96,9 @@ exports.registerShop = async (req, res) => {
       organization: publicOrganization(organization)
     });
   } catch (error) {
+    if (createdUser?._id) {
+      await User.deleteOne({ _id: createdUser._id }).catch(() => {});
+    }
     if (organization?._id) {
       await Organization.deleteOne({ _id: organization._id }).catch(() => {});
     }
