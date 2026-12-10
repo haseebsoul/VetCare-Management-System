@@ -25,7 +25,8 @@ beforeEach(() => {
 test("submits valid email and password, stores the backend session, and navigates to the dashboard", async () => {
   loginUser.mockResolvedValue({
     token: "backend-issued-jwt",
-    user: { id: "admin-1", name: "Alex", email: "admin@vetcare.test" }
+    user: { id: "admin-1", name: "Alex", email: "admin@vetcare.test" },
+    organization: { id: "org-1", name: "Test Veterinary Shop", slug: "test-veterinary-shop", plan: "free", timezone: "UTC" }
   });
 
   renderLogin();
@@ -43,7 +44,13 @@ test("submits valid email and password, stores the backend session, and navigate
     name: "Alex",
     email: "admin@vetcare.test"
   });
-  expect(localStorage.length).toBe(2);
+  expect(JSON.parse(localStorage.getItem("vetcareOrganization"))).toEqual({
+    id: "org-1",
+    name: "Test Veterinary Shop",
+    slug: "test-veterinary-shop",
+    plan: "free",
+    timezone: "UTC"
+  });
 });
 
 test("shows the backend error for invalid credentials and stores no session", async () => {
@@ -96,7 +103,11 @@ test("shows a disabled loading state while the backend login is pending", async 
 
   expect(screen.getByRole("button", { name: /signing in/i })).toBeDisabled();
   await act(async () => {
-    finishLogin({ token: "backend-issued-jwt", user: { id: "admin-1", name: "Alex", email: "admin@vetcare.test" } });
+    finishLogin({
+      token: "backend-issued-jwt",
+      user: { id: "admin-1", name: "Alex", email: "admin@vetcare.test" },
+      organization: { id: "org-1", name: "Test Veterinary Shop", slug: "test-veterinary-shop", plan: "free", timezone: "UTC" }
+    });
   });
 });
 
@@ -104,7 +115,7 @@ test("sets a VetCare sign-in page title and restores the prior title when leavin
   const previousTitle = document.title;
   const { unmount } = renderLogin();
 
-  expect(document.title).toBe("VetCare Admin Sign In");
+  expect(document.title).toBe("VetCare Shop Sign In");
   unmount();
   expect(document.title).toBe(previousTitle);
 });
