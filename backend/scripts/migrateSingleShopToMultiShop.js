@@ -1,6 +1,11 @@
 require("dotenv").config();
 
 const mongoose = require("mongoose");
+const isDryRun = process.argv.includes("--dry-run");
+
+// A preview must not trigger Mongoose's automatic schema index creation.
+if (isDryRun) mongoose.set("autoIndex", false);
+
 const connectDB = require("../config/db");
 const User = require("../models/User");
 const Organization = require("../models/Organization");
@@ -13,8 +18,6 @@ const Sale = require("../models/Sale");
 const unassignedFilter = {
   $or: [{ organization: { $exists: false } }, { organization: null }]
 };
-
-const isDryRun = process.argv.includes("--dry-run");
 
 async function migrate() {
   await connectDB();
