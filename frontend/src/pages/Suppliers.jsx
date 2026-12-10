@@ -150,6 +150,7 @@ export default function Suppliers() {
                   <button
                     className="button button-light button-small supplier-edit-button"
                     type="button"
+                    aria-label={`Edit ${supplierName} details`}
                     onClick={() => setModal(supplier)}
                   >
                     Edit details
