@@ -16,7 +16,7 @@ export default function Suppliers() {
       <PageHeader
         title="Suppliers"
         subtitle="Keep supplier details organised in one place."
-        action={
+        action={canManage ? (
           <button
             className="button button-primary"
             type="button"
@@ -24,7 +24,7 @@ export default function Suppliers() {
           >
             <span aria-hidden="true">＋</span> Add supplier
           </button>
-        }
+        ) : null}
       />
 
       <section className="commerce-metrics" aria-label="Supplier overview">
@@ -92,14 +92,14 @@ export default function Suppliers() {
                       <span>{supplier.email || "No email"}</span>
                     </div>
                   </div>
-                  <button
+                  {canManage && <button
                     className="button button-light button-small supplier-edit-button"
                     type="button"
                     aria-label={`Edit ${supplierName} details`}
                     onClick={() => setModal(supplier)}
                   >
                     Edit details
-                  </button>
+                  </button>}
                 </article>
               );
             })}
@@ -109,13 +109,13 @@ export default function Suppliers() {
             <span className="commerce-empty-mark" aria-hidden="true">▤</span>
             <strong>No suppliers added yet</strong>
             <p>Add a supplier to keep business and contact details available while managing stock.</p>
-            <button
+            {canManage && <button
               className="button button-primary"
               type="button"
               onClick={() => setModal({})}
             >
               Add your first supplier
-            </button>
+            </button>}
           </div>
         )}
       </section>
