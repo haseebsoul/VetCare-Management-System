@@ -12,7 +12,7 @@ cleanup.unref?.();
 
 const rateLimit = ({ windowMs = 15 * 60 * 1000, max = 10 } = {}) => {
   return (req, res, next) => {
-    const key = `${req.ip || req.socket.remoteAddress || "unknown"}:${req.baseUrl}`;
+    const key = `${req.ip || req.socket.remoteAddress || "unknown"}:${req.baseUrl}:${req.path}`;
     const now = Date.now();
     let bucket = buckets.get(key);
 
